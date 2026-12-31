@@ -117,43 +117,110 @@ Select PCs using the compare buttons.
 <script>
 
 
-const pcs=[
-{name:"Budget Gaming PC",price:500,gpu:"RX 6600",cpu:"Ryzen 5 3600",ram:"16GB",fps:"90–160",store:"Example listing",link:"#",image:"https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500"},
-{name:"Starter Gaming PC",price:650,gpu:"GTX 1660 Super",cpu:"Ryzen 5 5600",ram:"16GB",fps:"80–140",store:"Example listing",link:"#",image:"https://www.instorepcbuilder.co.uk/productImages/1600/CABEQ-BGW63.jpg"},
-{name:"Mid Range Gaming PC",price:800,gpu:"RTX 3060",cpu:"Ryzen 5 5600",ram:"16GB",fps:"120–200",store:"Example listing",link:"#",image:"https://www.csl-computer.com/en/media/catalog/product/cache/4/image_product_feed/1000x1000/9df78eab33525d08d6e5fb8d27136e95/c/s/csl_tribus-87057-ww_lk_3000px.webp
-"},
-{name:"Performance Gaming PC",price:1000,gpu:"RTX 4060",cpu:"Ryzen 5 5600",ram:"32GB",fps:"160–240",store:"Example listing",link:"#",image:"https://tejarra-media.s3.amazonaws.com/47600/conversions/1-medium.jpg"},
-{name:"Advanced Gaming PC",price:1300,gpu:"RTX 4060 Ti",cpu:"Ryzen 7 5700X",ram:"32GB",fps:"180–280",store:"Example listing",link:"#",image:"https://sc04.alicdn.com/kf/Hd5e20a30323c4d75b031676eb22c9343X.jpg"},
-{name:"High Performance PC",price:1500,gpu:"RTX 4070",cpu:"Ryzen 7 7700",ram:"32GB",fps:"220–350",store:"Example listing",link:"#",image:"https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/g/c/gc-607bk564512.jpg"}
+const pcs = [
+  {
+    name: "FRAMECHECK Starter",
+    price: 699,
+    gpu: "RTX 3050",
+    cpu: "Ryzen 5 5500",
+    ram: "16GB",
+    fps: "120-180",
+    store: "Example listing",
+    link: "#",
+    image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500"
+  },
+  {
+    name: "FRAMECHECK Performance",
+    price: 899,
+    gpu: "RX 6600",
+    cpu: "Ryzen 5 5600",
+    ram: "16GB",
+    fps: "160-220",
+    store: "Example listing",
+    link: "#",
+    image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500"
+  },
+  {
+    name: "FRAMECHECK Pro",
+    price: 1099,
+    gpu: "RTX 4060",
+    cpu: "Ryzen 5 5600X",
+    ram: "16GB",
+    fps: "200-280",
+    store: "Example listing",
+    link: "#",
+    image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500"
+  },
+  {
+    name: "FRAMECHECK Elite",
+    price: 1299,
+    gpu: "RTX 4060 Ti",
+    cpu: "Ryzen 7 5700X",
+    ram: "32GB",
+    fps: "220-300",
+    store: "Example listing",
+    link: "#",
+    image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500"
+  },
+  {
+    name: "FRAMECHECK Ultra",
+    price: 1599,
+    gpu: "RTX 4070",
+    cpu: "Ryzen 7 7700",
+    ram: "32GB",
+    fps: "240-360",
+    store: "Example listing",
+    link: "#",
+    image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=500"
+  },
+  {
+    name: "FRAMECHECK Extreme",
+    price: 1999,
+    gpu: "RTX 4070 SUPER",
+    cpu: "Ryzen 7 7800X3D",
+    ram: "32GB",
+    fps: "300-450",
+    store: "Example listing",
+    link: "#",
+    image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500"
+  }
 ];
 
 
-let selected=[];
+function showPCs() {
+  const container = document.getElementById("pcList");
 
+  if (!container) return;
 
-function showPCs(){
-const search=document.getElementById("search").value.toLowerCase();
-const budget=Number(document.getElementById("budget").value);
+  container.innerHTML = "";
 
-const filtered=pcs.filter(pc=>
-(pc.name+" "+pc.gpu+" "+pc.cpu).toLowerCase().includes(search)&&pc.price<=budget
-);
+  pcs.forEach(pc => {
+    const card = document.createElement("div");
+    card.className = "pc-card";
 
-document.getElementById("results").innerHTML=filtered.map(pc=>`
-<div class="card">
-<img src="${pc.image}" alt="${pc.name}" style="width:100%;border-radius:10px">
-<h2>${pc.name}</h2>
-<div class="price">$${pc.price} CAD</div>
-<div class="stat">Graphics: ${pc.gpu}</div>
-<div class="stat">Processor: ${pc.cpu}</div>
-<div class="stat">Memory: ${pc.ram}</div>
-<div class="stat">Estimated Fortnite FPS: ${pc.fps}</div>
-<div class="stat">Store: ${pc.store}</div>
-<a href="${pc.link}" target="_blank" style="color:#55b5ff">View listing</a>
-<br><br>
-<button onclick="addCompare('${pc.name}')">Compare PC</button>
-</div>
-`).join("")||"No PCs found.";
+    card.innerHTML = `
+      <img
+        src="${pc.image}"
+        alt="${pc.name}"
+        style="width:100%; height:190px; object-fit:cover; border-radius:10px;"
+      >
+
+      <h3>${pc.name}</h3>
+      <h2>$${pc.price} CAD</h2>
+
+      <p>Graphics: ${pc.gpu}</p>
+      <p>Processor: ${pc.cpu}</p>
+      <p>Memory: ${pc.ram}</p>
+      <p>Estimated Fortnite FPS: ${pc.fps}</p>
+      <p>Store: ${pc.store}</p>
+
+      <button onclick="addCompare('${pc.name}')">
+        Compare
+      </button>
+    `;
+
+    container.appendChild(card);
+  });
 }
 
 
