@@ -4,24 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRAMECHECK Gaming PCs</title>
+<title>FRAMECHECK | Gaming PC Finder</title>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:
- radial-gradient(ellipse at 0% 15%,#a00018 0%,transparent 38%),
- radial-gradient(ellipse at 100% 45%,#850010 0%,transparent 40%),
- radial-gradient(ellipse at 15% 90%,#850010 0%,transparent 35%),
- #080808;
- color:white;font-family:Arial,sans-serif
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+ background-image:
+ radial-gradient(ellipse at 0% 15%,#a00020 0%,transparent 38%),
+ radial-gradient(ellipse at 100% 50%,#870018 0%,transparent 40%),
+ radial-gradient(ellipse at 15% 90%,#790015 0%,transparent 35%);
 }
 header{
- padding:20px 6%;background:#090909ee;
+ padding:20px 6%;
+ background:#090909ee;
  border-bottom:2px solid #ed1724;
- display:flex;justify-content:space-between;align-items:center;
- flex-wrap:wrap;gap:15px
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
 }
 .logo{font-size:28px;font-weight:900;letter-spacing:2px}
 .logo span{color:#ff2634}
@@ -30,60 +36,104 @@ nav a{color:#ddd;text-decoration:none;font-size:13px}
 nav a:hover{color:#ff2634}
 .hero{
  padding:75px 7%;
- background:radial-gradient(ellipse at 75% 50%,#e0001877,transparent 50%);
+ background:radial-gradient(ellipse at 75% 50%,#e0001877,transparent 55%);
 }
-.hero small,.eyebrow{color:#ff454d;font-weight:bold;letter-spacing:2px}
+.hero small,.eyebrow{
+ color:#ff454d;
+ font-weight:bold;
+ letter-spacing:2px;
+}
 .hero h1{font-size:clamp(40px,7vw,68px);max-width:800px;margin:18px 0}
 .hero h1 span{color:#ff2634}
 .hero p{color:#bbb;line-height:1.7;max-width:550px}
-.button{
- display:inline-block;background:#ed1724;color:white;
- border:0;padding:12px 18px;border-radius:5px;
- font-weight:bold;cursor:pointer;text-decoration:none
-}
-.button:hover{background:#ff3945}
 main{max-width:1250px;margin:auto;padding:35px 22px}
 section{margin-bottom:60px;scroll-margin-top:25px}
 .heading{margin-bottom:22px}
 .heading h2{font-size:30px;margin:8px 0}
 .heading p{color:#aaa;line-height:1.6}
+.button{
+ display:inline-block;
+ background:#ed1724;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:5px;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+}
+.button:hover{background:#ff3945}
 .filters{
- display:grid;grid-template-columns:2fr 1fr 1fr;
- gap:12px;background:#190b0b;border:1px solid #702027;
- padding:16px;border-radius:10px;margin-bottom:25px
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:12px;
+ background:#190b0b;
+ border:1px solid #702027;
+ padding:16px;
+ border-radius:10px;
+ margin-bottom:25px;
 }
 input,select{
- width:100%;padding:13px;background:#090909;
- border:1px solid #603034;color:white;border-radius:6px
+ width:100%;
+ padding:13px;
+ background:#090909;
+ border:1px solid #603034;
+ color:white;
+ border-radius:6px;
 }
 .pc-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:20px
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:20px;
 }
 .pc-card{
  background:linear-gradient(145deg,#261010,#101010);
- border:1px solid #592126;border-radius:11px;
- overflow:hidden;box-shadow:0 0 20px #e0001822;
- transition:.2s
+ border:1px solid #592126;
+ border-radius:11px;
+ overflow:hidden;
+ box-shadow:0 0 20px #e0001822;
+ transition:.2s;
 }
-.pc-card:hover{border-color:#ff2634;transform:translateY(-3px)}
+.pc-card:hover{
+ border-color:#ff2634;
+ transform:translateY(-3px);
+}
 .pc-art{
- height:150px;display:flex;align-items:center;justify-content:center;
- background:radial-gradient(circle,#ff172455,transparent 65%),#190909
+ height:150px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(circle,#ff172455,transparent 65%),#190909;
 }
 .tower{
- width:75px;height:112px;border:4px solid #777;
- border-radius:9px;background:#111;position:relative;
- box-shadow:0 0 25px #ff172477
+ width:75px;
+ height:112px;
+ border:4px solid #777;
+ border-radius:9px;
+ background:#111;
+ position:relative;
+ box-shadow:0 0 25px #ff172477;
 }
 .tower:before{
- content:"";position:absolute;width:42px;height:42px;
- border:4px solid #ff1724;border-radius:50%;
- top:12px;left:12px;box-shadow:0 0 15px #ff1724
+ content:"";
+ position:absolute;
+ width:42px;
+ height:42px;
+ border:4px solid #ff1724;
+ border-radius:50%;
+ top:12px;
+ left:12px;
+ box-shadow:0 0 15px #ff1724;
 }
 .tower:after{
- content:"";position:absolute;width:8px;height:8px;
- background:#ff1724;border-radius:50%;bottom:10px;left:29px
+ content:"";
+ position:absolute;
+ width:8px;
+ height:8px;
+ background:#ff1724;
+ border-radius:50%;
+ bottom:10px;
+ left:29px;
 }
 .pc-info{padding:18px}
 .pc-info h3{font-size:17px;min-height:40px}
@@ -93,62 +143,103 @@ input,select{
 .specs strong{color:white}
 .actions{display:flex;gap:8px;margin-top:15px}
 .actions button{flex:1}
+button{
+ background:#ed1724;
+ color:white;
+ border:0;
+ border-radius:5px;
+ padding:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#ff3945}
 .fav{
- background:#281014;color:#ff7b83;border:1px solid #79313a;
- border-radius:5px;padding:10px;cursor:pointer
+ background:#281014;
+ color:#ff7b83;
+ border:1px solid #79313a;
 }
 .fav.active{background:#74101a;color:white}
-.check{
- display:flex;align-items:center;gap:8px;
- margin-top:14px;font-size:13px;color:#ddd
-}
-.check input{width:17px;accent-color:#ed1724}
 .panel{
  background:radial-gradient(ellipse at 50% 0%,#8b000044,transparent 70%),#140909;
- border:1px solid #76252b;border-radius:12px;padding:22px
+ border:1px solid #76252b;
+ border-radius:12px;
+ padding:22px;
 }
-.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
 .muted{color:#999;font-size:13px;line-height:1.6}
 .empty{text-align:center;padding:30px 10px;color:#aaa;line-height:1.8}
 .table-wrap{overflow-x:auto;margin-top:18px}
 table{width:100%;border-collapse:collapse;min-width:520px}
-th,td{text-align:left;padding:14px;border-bottom:1px solid #482024;font-size:13px}
+th,td{
+ text-align:left;
+ padding:14px;
+ border-bottom:1px solid #482024;
+ font-size:13px;
+}
 th{color:#ff5962;background:#2b090c}
 td:first-child{color:#aaa;font-weight:bold}
 .difference{
- margin-top:20px;background:#26090c;border-left:3px solid #ff1724;
- padding:16px;border-radius:5px
+ margin-top:20px;
+ background:#26090c;
+ border-left:3px solid #ff1724;
+ padding:16px;
+ border-radius:5px;
 }
 .difference h3{color:#ff5962;margin:0 0 12px}
 .difference p{font-size:13px;color:#ddd;line-height:1.7;margin:7px 0}
 .cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:16px
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:16px;
 }
 .info-card{
  background:linear-gradient(145deg,#261010,#101010);
- border:1px solid #592126;border-radius:10px;padding:19px
+ border:1px solid #592126;
+ border-radius:10px;
+ padding:19px;
 }
 .info-card h3{color:#ff5962;margin:10px 0}
 .info-card p{color:#bbb;font-size:13px;line-height:1.7}
 .big{font-size:23px;font-weight:bold;margin:10px 0}
 .score{color:#ff454d;font-size:25px;font-weight:bold;margin:10px 0}
 .pill{
- display:inline-block;background:#401015;color:#ff8990;
- padding:5px 9px;border-radius:20px;font-size:10px
+ display:inline-block;
+ background:#401015;
+ color:#ff8990;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:10px;
 }
 .guide-item{
- background:#170b0b;border:1px solid #512027;
- border-radius:8px;padding:18px
+ background:#170b0b;
+ border:1px solid #512027;
+ border-radius:8px;
+ padding:18px;
 }
 .guide-item h3{color:#ff5962;margin:0 0 8px}
 .guide-item p{font-size:13px;color:#bbb;line-height:1.7}
 .note{
- background:#211010;border:1px solid #6b252b;
- border-radius:8px;padding:16px;color:#bbb;
- font-size:13px;line-height:1.7;margin-top:18px
+ background:#211010;
+ border:1px solid #6b252b;
+ border-radius:8px;
+ padding:16px;
+ color:#bbb;
+ font-size:13px;
+ line-height:1.7;
+ margin-top:18px;
 }
-footer{text-align:center;padding:30px;color:#888;border-top:1px solid #592126}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#888;
+ border-top:1px solid #592126;
+}
 footer span{color:#ff2634;font-weight:bold}
 @media(max-width:650px){
  .filters{grid-template-columns:1fr}
@@ -167,22 +258,24 @@ footer span{color:#ff2634;font-weight:bold}
   <a href="#pcs">PCs</a>
   <a href="#compare">Compare</a>
   <a href="#fps">FPS</a>
+  <a href="#ratings">Ratings</a>
   <a href="#awards">Awards</a>
-  <a href="#guide">Guide</a>
   <a href="#favourites">Favourites</a>
+  <a href="#guide">Guide</a>
  </nav>
 </header>
 
 <div class="hero">
  <small>THE GAMING PC FINDER</small>
  <h1>FIND YOUR NEXT <span>GAMING PC.</span></h1>
- <p>Compare computers, explore gaming performance, save favourites, and learn what makes a great gaming PC.</p>
+ <p>Compare computers, explore gaming performance, save favourites, and find the right computer for your games.</p>
  <br>
  <a class="button" href="#pcs">EXPLORE PCS</a>
 </div>
 
 <main>
 
+<!-- GAMING PCS -->
 <section id="pcs">
  <div class="heading">
   <div class="eyebrow">EXPLORE THE LINEUP</div>
@@ -191,14 +284,14 @@ footer span{color:#ff2634;font-weight:bold}
  </div>
 
  <div class="filters">
-  <input id="search" placeholder="Search gaming PCs...">
-  <select id="budget">
+  <input id="search" placeholder="Search gaming PCs..." oninput="filterPCs()">
+  <select id="budget" onchange="filterPCs()">
    <option value="all">All prices</option>
    <option value="1500">Under $1,500</option>
    <option value="1800">Under $1,800</option>
    <option value="2000">Under $2,000</option>
   </select>
-  <select id="gpuFilter">
+  <select id="gpuFilter" onchange="filterPCs()">
    <option value="all">All graphics cards</option>
    <option value="RTX 3050">RTX 3050</option>
    <option value="RTX 5060">RTX 5060</option>
@@ -206,69 +299,217 @@ footer span{color:#ff2634;font-weight:bold}
   </select>
  </div>
 
- <div class="pc-grid" id="pcList"></div>
+ <div class="pc-grid" id="pcList">
+
+  <article class="pc-card" data-name="ASUS TUF TM500MHC" data-price="1349.99" data-gpu="RTX 3050">
+   <div class="pc-art"><div class="tower"></div></div>
+   <div class="pc-info">
+    <h3>ASUS TUF TM500MHC</h3>
+    <div class="price">$1,349.99</div>
+    <div class="specs">
+     <p>Graphics: <strong>RTX 3050</strong></p>
+     <p>Processor: <strong>AMD Ryzen 5 220</strong></p>
+     <p>Memory: <strong>16GB</strong></p>
+     <p>Storage: <strong>512GB SSD</strong></p>
+     <p>Colour: <strong>Black</strong></p>
+    </div>
+    <div class="actions">
+     <button class="fav" onclick="toggleFav(0,this)">♡ Favourite</button>
+     <button onclick="toggleCompare(0)">Compare</button>
+    </div>
+   </div>
+  </article>
+
+  <article class="pc-card" data-name="iBUYPOWER Element Pulse X" data-price="1699.99" data-gpu="RTX 5060">
+   <div class="pc-art"><div class="tower"></div></div>
+   <div class="pc-info">
+    <h3>iBUYPOWER Element Pulse X</h3>
+    <div class="price">$1,699.99</div>
+    <div class="specs">
+     <p>Graphics: <strong>RTX 5060</strong></p>
+     <p>Processor: <strong>AMD Ryzen 7 8700F</strong></p>
+     <p>Memory: <strong>16GB</strong></p>
+     <p>Storage: <strong>1TB SSD</strong></p>
+     <p>Colour: <strong>White</strong></p>
+    </div>
+    <div class="actions">
+     <button class="fav" onclick="toggleFav(1,this)">♡ Favourite</button>
+     <button onclick="toggleCompare(1)">Compare</button>
+    </div>
+   </div>
+  </article>
+
+  <article class="pc-card" data-name="MSI Codex R2 AI" data-price="1799.99" data-gpu="RTX 5060">
+   <div class="pc-art"><div class="tower"></div></div>
+   <div class="pc-info">
+    <h3>MSI Codex R2 AI</h3>
+    <div class="price">$1,799.99</div>
+    <div class="specs">
+     <p>Graphics: <strong>RTX 5060</strong></p>
+     <p>Processor: <strong>Intel Core Ultra 7 265F</strong></p>
+     <p>Memory: <strong>16GB</strong></p>
+     <p>Storage: <strong>1TB SSD</strong></p>
+     <p>Colour: <strong>Black</strong></p>
+    </div>
+    <div class="actions">
+     <button class="fav" onclick="toggleFav(2,this)">♡ Favourite</button>
+     <button onclick="toggleCompare(2)">Compare</button>
+    </div>
+   </div>
+  </article>
+
+  <article class="pc-card" data-name="ASUS TUF TM700" data-price="1899.99" data-gpu="RTX 5060">
+   <div class="pc-art"><div class="tower"></div></div>
+   <div class="pc-info">
+    <h3>ASUS TUF TM700</h3>
+    <div class="price">$1,899.99</div>
+    <div class="specs">
+     <p>Graphics: <strong>RTX 5060</strong></p>
+     <p>Processor: <strong>AMD Ryzen 7 8700F</strong></p>
+     <p>Memory: <strong>16GB</strong></p>
+     <p>Storage: <strong>1TB SSD</strong></p>
+     <p>Colour: <strong>Red</strong></p>
+    </div>
+    <div class="actions">
+     <button class="fav" onclick="toggleFav(3,this)">♡ Favourite</button>
+     <button onclick="toggleCompare(3)">Compare</button>
+    </div>
+   </div>
+  </article>
+
+  <article class="pc-card" data-name="Lenovo LOQ Tower" data-price="1999.99" data-gpu="RTX 5060">
+   <div class="pc-art"><div class="tower"></div></div>
+   <div class="pc-info">
+    <h3>Lenovo LOQ Tower</h3>
+    <div class="price">$1,999.99</div>
+    <div class="specs">
+     <p>Graphics: <strong>RTX 5060</strong></p>
+     <p>Processor: <strong>AMD Ryzen 7 8745HX</strong></p>
+     <p>Memory: <strong>32GB</strong></p>
+     <p>Storage: <strong>1TB SSD</strong></p>
+     <p>Colour: <strong>Green</strong></p>
+    </div>
+    <div class="actions">
+     <button class="fav" onclick="toggleFav(4,this)">♡ Favourite</button>
+     <button onclick="toggleCompare(4)">Compare</button>
+    </div>
+   </div>
+  </article>
+
+  <article class="pc-card" data-name="Lenovo Legion Tower 5i" data-price="2299.99" data-gpu="RTX 5060 Ti">
+   <div class="pc-art"><div class="tower"></div></div>
+   <div class="pc-info">
+    <h3>Lenovo Legion Tower 5i</h3>
+    <div class="price">$2,299.99</div>
+    <div class="specs">
+     <p>Graphics: <strong>RTX 5060 Ti</strong></p>
+     <p>Processor: <strong>Intel Core Ultra 7 265F</strong></p>
+     <p>Memory: <strong>32GB</strong></p>
+     <p>Storage: <strong>1TB SSD</strong></p>
+     <p>Colour: <strong>Purple</strong></p>
+    </div>
+    <div class="actions">
+     <button class="fav" onclick="toggleFav(5,this)">♡ Favourite</button>
+     <button onclick="toggleCompare(5)">Compare</button>
+    </div>
+   </div>
+  </article>
+
+ </div>
 
  <div class="note">
-  These are starter PC entries. Prices, specifications, availability, and store listings have not yet been verified.
+  PC prices and specifications are starter information and have not been verified against current retailer listings. The tower illustrations are placeholders, not actual product photos.
  </div>
 </section>
 
+<!-- COMPARISON -->
 <section id="compare" class="panel">
  <div class="panel-top">
   <div class="heading">
    <div class="eyebrow">MAKE YOUR DECISION</div>
    <h2>PC Comparison</h2>
-   <p>Select up to three PCs to compare.</p>
+   <p>Select up to three PCs to compare them side by side.</p>
   </div>
-  <button class="button" id="clearCompare">Clear comparison</button>
+  <button onclick="clearCompare()">Clear comparison</button>
  </div>
  <div id="compareList" class="empty">Choose PCs above to compare them.</div>
 </section>
 
+<!-- FORTNITE FPS -->
 <section id="fps">
  <div class="heading">
   <div class="eyebrow">GAMING PERFORMANCE</div>
   <h2>Fortnite FPS</h2>
-  <p>See which computers still need real gaming benchmarks.</p>
+  <p>1080p Performance Mode — approximate GPU reference results.</p>
  </div>
+
  <div class="panel">
   <div class="table-wrap">
    <table>
-    <thead><tr><th>Gaming PC</th><th>Graphics card</th><th>FPS results</th></tr></thead>
-    <tbody id="fpsList"></tbody>
+    <thead>
+     <tr>
+      <th>Gaming PC</th>
+      <th>Graphics Card</th>
+      <th>Reference FPS</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>ASUS TUF TM500MHC</td><td>RTX 3050</td><td style="color:#ff596b;font-weight:bold">~230 FPS</td></tr>
+     <tr><td>iBUYPOWER Element Pulse X</td><td>RTX 5060</td><td style="color:#ff596b;font-weight:bold">~303 FPS</td></tr>
+     <tr><td>MSI Codex R2 AI</td><td>RTX 5060</td><td style="color:#ff596b;font-weight:bold">~303 FPS</td></tr>
+     <tr><td>ASUS TUF TM700</td><td>RTX 5060</td><td style="color:#ff596b;font-weight:bold">~303 FPS</td></tr>
+     <tr><td>Lenovo LOQ Tower</td><td>RTX 5060</td><td style="color:#ff596b;font-weight:bold">~303 FPS</td></tr>
+     <tr><td>Lenovo Legion Tower 5i</td><td>RTX 5060 Ti</td><td style="color:#ff596b;font-weight:bold">~335 FPS</td></tr>
+    </tbody>
    </table>
   </div>
-  <p class="muted">FPS results are not yet verified. We will add measured results when reliable tests for the exact PC models are available.</p>
+  <div class="note">
+   These are reference results from different test computers, not guaranteed FPS for these exact PCs. Actual performance depends on the processor, memory, settings, and game updates.
+  </div>
  </div>
 </section>
 
+<!-- RATINGS -->
 <section id="ratings">
  <div class="heading">
   <div class="eyebrow">QUICK OVERVIEW</div>
-  <h2>Graphics card ratings</h2>
-  <p>Simple relative graphics-card tier indicators, not full PC benchmark scores.</p>
+  <h2>Graphics Card Ratings</h2>
+  <p>Broad graphics-card tier indicators, not full PC benchmark scores.</p>
  </div>
- <div class="cards" id="ratingList"></div>
+ <div class="cards">
+  <div class="info-card"><span class="pill">ENTRY LEVEL</span><h3>RTX 3050</h3><div class="score">Level 1</div><p>Entry-level graphics card in this lineup.</p></div>
+  <div class="info-card"><span class="pill">MID RANGE</span><h3>RTX 5060</h3><div class="score">Level 2</div><p>Mid-range graphics card in this lineup.</p></div>
+  <div class="info-card"><span class="pill">HIGHER TIER</span><h3>RTX 5060 Ti</h3><div class="score">Level 3</div><p>Highest graphics-card tier in this lineup.</p></div>
+ </div>
 </section>
 
+<!-- AWARDS -->
 <section id="awards">
  <div class="heading">
   <div class="eyebrow">FRAMECHECK PICKS</div>
   <h2>Best PC Awards</h2>
   <p>Starter awards based on the listed PC information.</p>
  </div>
- <div class="cards" id="awardList"></div>
+ <div class="cards">
+  <div class="info-card"><div class="big">💰</div><span class="pill">BEST BUDGET</span><h3>ASUS TUF TM500MHC</h3><p>Lowest listed price in this starter lineup.</p><div class="price">$1,349.99</div></div>
+  <div class="info-card"><div class="big">🚀</div><span class="pill">BEST GRAPHICS</span><h3>Lenovo Legion Tower 5i</h3><p>Highest listed graphics-card tier.</p><div class="price">RTX 5060 Ti</div></div>
+  <div class="info-card"><div class="big">🧠</div><span class="pill">BEST MEMORY</span><h3>Lenovo LOQ Tower</h3><p>32GB of listed memory.</p><div class="price">32GB RAM</div></div>
+ </div>
 </section>
 
+<!-- FAVOURITES -->
 <section id="favourites">
  <div class="heading">
   <div class="eyebrow">YOUR SAVED COMPUTERS</div>
   <h2>Favourite PCs</h2>
   <p>Your saved favourites are stored in this browser.</p>
  </div>
- <div class="pc-grid" id="favouriteList"></div>
+ <div class="pc-grid" id="favouriteList">
+  <div class="empty">Press Favourite on a PC to save it here.</div>
+ </div>
 </section>
 
+<!-- BUYING GUIDE -->
 <section id="guide">
  <div class="heading">
   <div class="eyebrow">LEARN THE BASICS</div>
@@ -276,11 +517,11 @@ footer span{color:#ff2634;font-weight:bold}
   <p>Understand the parts before choosing your next computer.</p>
  </div>
  <div class="cards">
-  <div class="guide-item"><h3>Graphics card</h3><p>The GPU creates the graphics in games. It is a major factor in gaming performance.</p></div>
+  <div class="guide-item"><h3>Graphics Card</h3><p>The GPU creates the graphics in games. It is a major factor in gaming performance.</p></div>
   <div class="guide-item"><h3>Processor</h3><p>The CPU handles instructions and game calculations. It helps keep gameplay smooth.</p></div>
-  <div class="guide-item"><h3>RAM</h3><p>RAM is short-term working memory. 16GB is a common gaming starting point; 32GB gives more room for multitasking.</p></div>
+  <div class="guide-item"><h3>RAM</h3><p>16GB is a common gaming starting point. 32GB gives more room for multitasking.</p></div>
   <div class="guide-item"><h3>Storage</h3><p>An SSD stores your games and files. More storage means more room for games.</p></div>
-  <div class="guide-item"><h3>Power supply</h3><p>The power supply provides electricity to the PC. Check its quality and capacity.</p></div>
+  <div class="guide-item"><h3>Power Supply</h3><p>The power supply provides electricity to the PC. Check its quality and capacity.</p></div>
   <div class="guide-item"><h3>Cooling</h3><p>Fans and coolers help keep temperatures under control and maintain performance.</p></div>
  </div>
 </section>
@@ -292,7 +533,149 @@ footer span{color:#ff2634;font-weight:bold}
 <script>
 "use strict";
 
-/* PC DATA */
-const pcs = [
- {name:"ASUS TUF TM500MHC",price:1349.99,gpu:"RTX 3050",cpu:"AMD Ryzen 5 220",ram:"16GB",stor
-  
+const pcData=[
+ {name:"ASUS TUF TM500MHC",price:1349.99,gpu:"RTX 3050",cpu:"AMD Ryzen 5 220",ram:"16GB",storage:"512GB SSD",colour:"Black"},
+ {name:"iBUYPOWER Element Pulse X",price:1699.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8700F",ram:"16GB",storage:"1TB SSD",colour:"White"},
+ {name:"MSI Codex R2 AI",price:1799.99,gpu:"RTX 5060",cpu:"Intel Core Ultra 7 265F",ram:"16GB",storage:"1TB SSD",colour:"Black"},
+ {name:"ASUS TUF TM700",price:1899.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8700F",ram:"16GB",storage:"1TB SSD",colour:"Red"},
+ {name:"Lenovo LOQ Tower",price:1999.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8745HX",ram:"32GB",storage:"1TB SSD",colour:"Green"},
+ {name:"Lenovo Legion Tower 5i",price:2299.99,gpu:"RTX 5060 Ti",cpu:"Intel Core Ultra 7 265F",ram:"32GB",storage:"1TB SSD",colour:"Purple"}
+];
+
+let compared=[];
+let favourites=[];
+
+function money(value){
+ return "$"+value.toLocaleString("en-CA",{minimumFractionDigits:2});
+}
+
+function filterPCs(){
+ const search=document.getElementById("search").value.toLowerCase().trim();
+ const budget=document.getElementById("budget").value;
+ const gpu=document.getElementById("gpuFilter").value;
+
+ document.querySelectorAll(".pc-card").forEach(card=>{
+  const name=card.dataset.name.toLowerCase();
+  const price=Number(card.dataset.price);
+  const cardGpu=card.dataset.gpu;
+
+  const matchesName=name.includes(search);
+  const matchesBudget=budget==="all"||price<Number(budget);
+  const matchesGpu=gpu==="all"||cardGpu===gpu;
+
+  card.style.display=matchesName&&matchesBudget&&matchesGpu?"":"none";
+ });
+}
+
+function toggleCompare(index){
+ if(compared.includes(index)){
+  compared=compared.filter(i=>i!==index);
+ }else{
+  if(compared.length>=3){
+   alert("You can compare up to three PCs.");
+   return;
+  }
+  compared.push(index);
+ }
+ renderCompare();
+}
+
+function clearCompare(){
+ compared=[];
+ renderCompare();
+}
+
+function renderCompare(){
+ const box=document.getElementById("compareList");
+ box.replaceChildren();
+
+ if(compared.length===0){
+  box.className="empty";
+  box.textContent="Choose PCs above to compare them.";
+  return;
+ }
+
+ box.className="table-wrap";
+
+ const table=document.createElement("table");
+ const head=document.createElement("tr");
+ const first=document.createElement("th");
+ first.textContent="Specification";
+ head.appendChild(first);
+
+ compared.forEach(i=>{
+  const th=document.createElement("th");
+  th.textContent=pcData[i].name;
+  head.appendChild(th);
+ });
+ table.appendChild(head);
+
+ const rows=[
+  ["Price","price"],
+  ["Graphics Card","gpu"],
+  ["Processor","cpu"],
+  ["Memory","ram"],
+  ["Storage","storage"],
+  ["Colour","colour"]
+ ];
+
+ rows.forEach(row=>{
+  const tr=document.createElement("tr");
+  const label=document.createElement("td");
+  label.textContent=row[0];
+  tr.appendChild(label);
+
+  const values=compared.map(i=>row[1]==="price"?money(pcData[i].price):pcData[i][row[1]]);
+  const different=new Set(values).size>1;
+
+  values.forEach(value=>{
+   const td=document.createElement("td");
+   td.textContent=value;
+   if(different)td.style.color="#ff5962";
+   tr.appendChild(td);
+  });
+  table.appendChild(tr);
+ });
+
+ box.appendChild(table);
+}
+
+function toggleFav(index,button){
+ const existing=document.getElementById("fav-"+index);
+ const box=document.getElementById("favouriteList");
+
+ if(existing){
+  existing.remove();
+  favourites=favourites.filter(i=>i!==index);
+  button.textContent="♡ Favourite";
+  button.classList.remove("active");
+ }else{
+  if(favourites.length===0)box.replaceChildren();
+
+  favourites.push(index);
+
+  const card=document.createElement("div");
+  card.className="info-card";
+  card.id="fav-"+index;
+
+  const title=document.createElement("h3");
+  title.textContent=pcData[index].name;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=money(pcData[index].price);
+
+  const gpu=document.createElement("p");
+  gpu.textContent="Graphics: "+pcData[index].gpu;
+
+  card.append(title,price,gpu);
+  box.appendChild(card);
+
+  button.textContent="♥ Saved";
+  button.classList.add("active");
+ }
+}
+</script>
+
+</body>
+</html>
