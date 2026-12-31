@@ -4,145 +4,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRAMECHECK | Gaming PC Finder</title>
+<title>FRAMECHECK Gaming PCs</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:
-    radial-gradient(ellipse at 5% 15%,#a00012 0%,transparent 38%),
-    radial-gradient(ellipse at 95% 38%,#85000b 0%,transparent 38%),
-    radial-gradient(ellipse at 10% 85%,#75000b 0%,transparent 38%),
-    #080808;
-  color:#f5f5f5;font-family:Arial,sans-serif;
+ margin:0;background:
+ radial-gradient(ellipse at 0% 15%,#a00018 0%,transparent 38%),
+ radial-gradient(ellipse at 100% 45%,#850010 0%,transparent 40%),
+ radial-gradient(ellipse at 15% 90%,#850010 0%,transparent 35%),
+ #080808;
+ color:white;font-family:Arial,sans-serif
 }
 header{
-  background:#090909ed;border-bottom:2px solid #ed1724;
-  padding:20px 6%;display:flex;justify-content:space-between;
-  align-items:center;flex-wrap:wrap;gap:15px;
-  box-shadow:0 5px 30px #ff000033;position:sticky;top:0;z-index:10
+ padding:20px 6%;background:#090909ee;
+ border-bottom:2px solid #ed1724;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#ff2532;text-shadow:0 0 15px red}
-nav{display:flex;gap:18px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
+.logo span{color:#ff2634}
+nav{display:flex;gap:16px;flex-wrap:wrap}
 nav a{color:#ddd;text-decoration:none;font-size:13px}
-nav a:hover{color:#ff3945}
+nav a:hover{color:#ff2634}
 .hero{
-  padding:85px 7%;background:
-  radial-gradient(ellipse at 78% 45%,#e0001877,transparent 45%),
-  radial-gradient(ellipse at 10% 10%,#8b000088,transparent 50%),
-  linear-gradient(110deg,#190000,#090909 75%);
-  border-bottom:1px solid #ff172455
+ padding:75px 7%;
+ background:radial-gradient(ellipse at 75% 50%,#e0001877,transparent 50%);
 }
-.tag{color:#ff454d;font-size:12px;font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:clamp(40px,7vw,70px);max-width:800px;margin:18px 0;line-height:1.05}
-.red{color:#ff2634;text-shadow:0 0 24px #ff172488}
-.hero p{color:#bbb;line-height:1.7;max-width:570px}
+.hero small,.eyebrow{color:#ff454d;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(40px,7vw,68px);max-width:800px;margin:18px 0}
+.hero h1 span{color:#ff2634}
+.hero p{color:#bbb;line-height:1.7;max-width:550px}
 .button{
-  display:inline-block;background:#ed1724;color:white;border:0;
-  padding:12px 18px;border-radius:5px;text-decoration:none;
-  font-weight:bold;cursor:pointer;transition:.2s
+ display:inline-block;background:#ed1724;color:white;
+ border:0;padding:12px 18px;border-radius:5px;
+ font-weight:bold;cursor:pointer;text-decoration:none
 }
-.button:hover{background:#ff3945;box-shadow:0 0 20px #ff172477}
-.button.secondary{background:#292020;border:1px solid #733039}
-.button.small{padding:9px 12px;font-size:12px}
-main{max-width:1300px;margin:auto;padding:45px 22px}
-section{scroll-margin-top:90px;margin-bottom:65px}
-.section-heading{margin-bottom:23px}
-.section-heading small{color:#ff3945;font-weight:bold;letter-spacing:2px}
-.section-heading h2{font-size:30px;margin-top:8px}
-.section-heading p{color:#aaa;margin-top:8px;line-height:1.6}
+.button:hover{background:#ff3945}
+main{max-width:1250px;margin:auto;padding:35px 22px}
+section{margin-bottom:60px;scroll-margin-top:25px}
+.heading{margin-bottom:22px}
+.heading h2{font-size:30px;margin:8px 0}
+.heading p{color:#aaa;line-height:1.6}
 .filters{
-  display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
-  background:#190b0b;border:1px solid #702027;padding:17px;
-  border-radius:10px;margin-bottom:25px;box-shadow:0 0 30px #e0001822
+ display:grid;grid-template-columns:2fr 1fr 1fr;
+ gap:12px;background:#190b0b;border:1px solid #702027;
+ padding:16px;border-radius:10px;margin-bottom:25px
 }
 input,select{
-  width:100%;padding:13px;background:#090909;
-  border:1px solid #603034;color:white;border-radius:6px
+ width:100%;padding:13px;background:#090909;
+ border:1px solid #603034;color:white;border-radius:6px
 }
-input:focus,select:focus{outline:1px solid #ff2634}
-.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px}
+.pc-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:20px
+}
 .pc-card{
-  background:linear-gradient(145deg,#241010,#101010);
-  border:1px solid #592126;border-radius:11px;overflow:hidden;
-  box-shadow:0 0 22px #e000181c;transition:.2s
+ background:linear-gradient(145deg,#261010,#101010);
+ border:1px solid #592126;border-radius:11px;
+ overflow:hidden;box-shadow:0 0 20px #e0001822;
+ transition:.2s
 }
-.pc-card:hover{border-color:#ff1724;transform:translateY(-4px);box-shadow:0 0 30px #ff172455}
+.pc-card:hover{border-color:#ff2634;transform:translateY(-3px)}
 .pc-art{
-  height:165px;display:flex;justify-content:center;align-items:center;
-  background:radial-gradient(circle,#ff172455,transparent 65%),#190909
+ height:150px;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#ff172455,transparent 65%),#190909
 }
 .tower{
-  width:80px;height:120px;border:4px solid #777;border-radius:9px;
-  background:linear-gradient(135deg,#333,#090909);
-  box-shadow:0 0 30px #ff172488;position:relative
+ width:75px;height:112px;border:4px solid #777;
+ border-radius:9px;background:#111;position:relative;
+ box-shadow:0 0 25px #ff172477
 }
 .tower:before{
-  content:"";position:absolute;width:45px;height:45px;
-  border:4px solid #ff1724;border-radius:50%;top:13px;left:13px;
-  box-shadow:0 0 17px #ff1724
+ content:"";position:absolute;width:42px;height:42px;
+ border:4px solid #ff1724;border-radius:50%;
+ top:12px;left:12px;box-shadow:0 0 15px #ff1724
 }
 .tower:after{
-  content:"";position:absolute;width:8px;height:8px;
-  background:#ff1724;border-radius:50%;bottom:12px;left:32px
+ content:"";position:absolute;width:8px;height:8px;
+ background:#ff1724;border-radius:50%;bottom:10px;left:29px
 }
 .pc-info{padding:18px}
-.pc-info h3{font-size:17px;min-height:40px;line-height:1.3}
-.price{font-size:23px;font-weight:900;color:#ff454d;margin:12px 0}
+.pc-info h3{font-size:17px;min-height:40px}
+.price{color:#ff454d;font-size:23px;font-weight:bold;margin:12px 0}
 .specs{border-top:1px solid #482024;padding-top:12px}
 .specs p{color:#aaa;font-size:13px;margin:8px 0}
 .specs strong{color:white}
-.card-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-.card-actions button{flex:1}
-.fav-button{
-  background:#241010;color:#ff6670;border:1px solid #79313a;
-  border-radius:5px;padding:10px;cursor:pointer
+.actions{display:flex;gap:8px;margin-top:15px}
+.actions button{flex:1}
+.fav{
+ background:#281014;color:#ff7b83;border:1px solid #79313a;
+ border-radius:5px;padding:10px;cursor:pointer
 }
-.fav-button.active{background:#64101a;color:white;border-color:#ff2634}
-.compare-check{display:flex;align-items:center;gap:8px;margin-top:15px;font-size:13px;color:#ddd}
-.compare-check input{width:17px;accent-color:#ed1724}
+.fav.active{background:#74101a;color:white}
+.check{
+ display:flex;align-items:center;gap:8px;
+ margin-top:14px;font-size:13px;color:#ddd
+}
+.check input{width:17px;accent-color:#ed1724}
 .panel{
-  background:radial-gradient(ellipse at 50% 0%,#8b000044,transparent 70%),#140909;
-  border:1px solid #76252b;border-radius:12px;padding:25px;
-  box-shadow:0 0 35px #ff000022
+ background:radial-gradient(ellipse at 50% 0%,#8b000044,transparent 70%),#140909;
+ border:1px solid #76252b;border-radius:12px;padding:22px
 }
-.compare-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .muted{color:#999;font-size:13px;line-height:1.6}
-.empty{text-align:center;padding:30px 10px;color:#999;line-height:1.8}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{text-align:left;padding:14px;border-bottom:1px solid #482024;font-size:14px}
-th{background:#2b090c;color:#ff5962}
+.empty{text-align:center;padding:30px 10px;color:#aaa;line-height:1.8}
+.table-wrap{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #482024;font-size:13px}
+th{color:#ff5962;background:#2b090c}
 td:first-child{color:#aaa;font-weight:bold}
-.difference{margin-top:22px;background:#26090c;border-left:3px solid #ff1724;padding:17px;border-radius:5px}
-.difference h3{color:#ff5962;margin-bottom:12px}
-.difference p{font-size:13px;color:#ddd;line-height:1.7;margin:7px 0}
-.grid-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.info-card{
-  background:linear-gradient(145deg,#241010,#101010);
-  border:1px solid #592126;border-radius:10px;padding:20px
+.difference{
+ margin-top:20px;background:#26090c;border-left:3px solid #ff1724;
+ padding:16px;border-radius:5px
 }
-.info-card h3{color:#ff515b;margin-bottom:10px}
-.info-card p{color:#bbb;font-size:14px;line-height:1.7}
-.info-card .big{font-size:25px;color:#fff;font-weight:bold;margin:8px 0}
-.score{font-size:25px;font-weight:bold;color:#ff454d;margin:8px 0}
-.pill{display:inline-block;background:#401015;color:#ff8990;padding:5px 9px;border-radius:20px;font-size:11px;margin-bottom:10px}
-.guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.guide-item{padding:18px;background:#170b0b;border:1px solid #512027;border-radius:8px}
-.guide-item h3{color:#ff5962;margin-bottom:8px;font-size:16px}
+.difference h3{color:#ff5962;margin:0 0 12px}
+.difference p{font-size:13px;color:#ddd;line-height:1.7;margin:7px 0}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:16px
+}
+.info-card{
+ background:linear-gradient(145deg,#261010,#101010);
+ border:1px solid #592126;border-radius:10px;padding:19px
+}
+.info-card h3{color:#ff5962;margin:10px 0}
+.info-card p{color:#bbb;font-size:13px;line-height:1.7}
+.big{font-size:23px;font-weight:bold;margin:10px 0}
+.score{color:#ff454d;font-size:25px;font-weight:bold;margin:10px 0}
+.pill{
+ display:inline-block;background:#401015;color:#ff8990;
+ padding:5px 9px;border-radius:20px;font-size:10px
+}
+.guide-item{
+ background:#170b0b;border:1px solid #512027;
+ border-radius:8px;padding:18px
+}
+.guide-item h3{color:#ff5962;margin:0 0 8px}
 .guide-item p{font-size:13px;color:#bbb;line-height:1.7}
-.award-icon{font-size:30px;margin-bottom:12px}
-.store-note{background:#211010;border:1px solid #6b252b;border-radius:8px;padding:17px;color:#bbb;line-height:1.7;font-size:13px;margin-top:20px}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #592126;color:#888;font-size:12px}
+.note{
+ background:#211010;border:1px solid #6b252b;
+ border-radius:8px;padding:16px;color:#bbb;
+ font-size:13px;line-height:1.7;margin-top:18px
+}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #592126}
 footer span{color:#ff2634;font-weight:bold}
-@media(max-width:700px){
- header{position:relative}
+@media(max-width:650px){
  .filters{grid-template-columns:1fr}
- .hero{padding:60px 6%}
- .panel{padding:17px}
+ header{align-items:flex-start}
  nav{gap:12px}
+ .hero{padding:55px 6%}
 }
 </style>
 </head>
@@ -150,99 +162,137 @@ footer span{color:#ff2634;font-weight:bold}
 <body>
 
 <header>
-  <div class="logo">FRAME<span>CHECK</span></div>
-  <nav>
-    <a href="#pcs">PCs</a>
-    <a href="#compare">Compare</a>
-    <a href="#awards">Awards</a>
-    <a href="#guide">Buying guide</a>
-    <a href="#favourites">Favourites</a>
-  </nav>
+ <div class="logo">FRAME<span>CHECK</span></div>
+ <nav>
+  <a href="#pcs">PCs</a>
+  <a href="#compare">Compare</a>
+  <a href="#fps">FPS</a>
+  <a href="#awards">Awards</a>
+  <a href="#guide">Guide</a>
+  <a href="#favourites">Favourites</a>
+ </nav>
 </header>
 
-<section class="hero">
-  <div class="tag">THE GAMING PC FINDER</div>
-  <h1>FIND YOUR NEXT <span class="red">GAMING PC.</span></h1>
-  <p>Compare gaming computers, explore performance estimates, and find the right PC for your gaming setup.</p>
-  <br>
-  <a class="button" href="#pcs">EXPLORE GAMING PCS</a>
-</section>
+<div class="hero">
+ <small>THE GAMING PC FINDER</small>
+ <h1>FIND YOUR NEXT <span>GAMING PC.</span></h1>
+ <p>Compare computers, explore gaming performance, save favourites, and learn what makes a great gaming PC.</p>
+ <br>
+ <a class="button" href="#pcs">EXPLORE PCS</a>
+</div>
 
 <main>
 
 <section id="pcs">
-  <div class="section-heading">
-    <small>EXPLORE THE LINEUP</small>
-    <h2>Gaming PCs</h2>
-    <p>Search, filter, save favourites, and compare computers.</p>
-  </div>
+ <div class="heading">
+  <div class="eyebrow">EXPLORE THE LINEUP</div>
+  <h2>Gaming PCs</h2>
+  <p>Search, filter, and choose computers to compare.</p>
+ </div>
 
-  <div class="filters">
-    <input id="search" placeholder="Search PCs..." oninput="renderPCs()">
-    <select id="budget" onchange="renderPCs()">
-      <option value="all">All prices</option>
-      <option value="1500">Under $1,500</option>
-      <option value="1800">Under $1,800</option>
-      <option value="2000">Under $2,000</option>
-    </select>
-    <select id="gpuFilter" onchange="renderPCs()">
-      <option value="all">All graphics cards</option>
-      <option value="RTX 3050">RTX 3050</option>
-      <option value="RTX 5060">RTX 5060</option>
-      <option value="RTX 5060 Ti">RTX 5060 Ti</option>
-    </select>
-  </div>
+ <div class="filters">
+  <input id="search" placeholder="Search gaming PCs...">
+  <select id="budget">
+   <option value="all">All prices</option>
+   <option value="1500">Under $1,500</option>
+   <option value="1800">Under $1,800</option>
+   <option value="2000">Under $2,000</option>
+  </select>
+  <select id="gpuFilter">
+   <option value="all">All graphics cards</option>
+   <option value="RTX 3050">RTX 3050</option>
+   <option value="RTX 5060">RTX 5060</option>
+   <option value="RTX 5060 Ti">RTX 5060 Ti</option>
+  </select>
+ </div>
 
-  <div class="pc-grid" id="pcList"></div>
-  <div class="store-note">
-    <strong>Store information:</strong> These are starter PC entries, not verified live store listings. Store links and current availability still need to be checked before buying.
-  </div>
+ <div class="pc-grid" id="pcList"></div>
+
+ <div class="note">
+  These are starter PC entries. Prices, specifications, availability, and store listings have not yet been verified.
+ </div>
 </section>
 
 <section id="compare" class="panel">
-  <div class="compare-top">
-    <div class="section-heading">
-      <small>MAKE YOUR DECISION</small>
-      <h2>PC Comparison</h2>
-      <p>Select up to three PCs to see their differences.</p>
-    </div>
-    <button class="button secondary small" onclick="clearCompare()">Clear comparison</button>
+ <div class="panel-top">
+  <div class="heading">
+   <div class="eyebrow">MAKE YOUR DECISION</div>
+   <h2>PC Comparison</h2>
+   <p>Select up to three PCs to compare.</p>
   </div>
-  <div id="compareList" class="empty">No PCs selected yet. Select a PC above to start comparing.</div>
+  <button class="button" id="clearCompare">Clear comparison</button>
+ </div>
+ <div id="compareList" class="empty">Choose PCs above to compare them.</div>
 </section>
 
 <section id="fps">
-  <div class="section-heading">
-    <small>GAMING PERFORMANCE</small>
-    <h2>Fortnite FPS estimates</h2>
-    <p>Illustrative 1080p estimates. Actual FPS depends on the full PC, game updates, settings, and testing conditions.</p>
+ <div class="heading">
+  <div class="eyebrow">GAMING PERFORMANCE</div>
+  <h2>Fortnite FPS</h2>
+  <p>See which computers still need real gaming benchmarks.</p>
+ </div>
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Gaming PC</th><th>Graphics card</th><th>FPS results</th></tr></thead>
+    <tbody id="fpsList"></tbody>
+   </table>
   </div>
-  <div class="panel">
-    <div class="table-wrap" id="fpsTable"></div>
-    <p class="muted" style="margin-top:15px">These are rough estimates, not measured benchmarks or guaranteed performance. We should replace them with verified tests for each exact PC model.</p>
-  </div>
+  <p class="muted">FPS results are not yet verified. We will add measured results when reliable tests for the exact PC models are available.</p>
+ </div>
 </section>
 
 <section id="ratings">
-  <div class="section-heading">
-    <small>QUICK OVERVIEW</small>
-    <h2>Performance ratings</h2>
-    <p>Simple graphics-card-based starter ratings, not independent benchmark scores.</p>
-  </div>
-  <div class="grid-three" id="ratingList"></div>
+ <div class="heading">
+  <div class="eyebrow">QUICK OVERVIEW</div>
+  <h2>Graphics card ratings</h2>
+  <p>Simple relative graphics-card tier indicators, not full PC benchmark scores.</p>
+ </div>
+ <div class="cards" id="ratingList"></div>
 </section>
 
 <section id="awards">
-  <div class="section-heading">
-    <small>FRAMECHECK PICKS</small>
-    <h2>Best PC awards</h2>
-    <p>Starter picks based on the current PC entries and their listed specifications.</p>
-  </div>
-  <div class="grid-three" id="awardList"></div>
+ <div class="heading">
+  <div class="eyebrow">FRAMECHECK PICKS</div>
+  <h2>Best PC Awards</h2>
+  <p>Starter awards based on the listed PC information.</p>
+ </div>
+ <div class="cards" id="awardList"></div>
 </section>
 
 <section id="favourites">
-  <div class="section-heading">
-    <small>YOUR SAVED COMPUTERS</small>
-    <h2>Favourite PCs</h2>
-    <p>Your favouri
+ <div class="heading">
+  <div class="eyebrow">YOUR SAVED COMPUTERS</div>
+  <h2>Favourite PCs</h2>
+  <p>Your saved favourites are stored in this browser.</p>
+ </div>
+ <div class="pc-grid" id="favouriteList"></div>
+</section>
+
+<section id="guide">
+ <div class="heading">
+  <div class="eyebrow">LEARN THE BASICS</div>
+  <h2>Gaming PC Buying Guide</h2>
+  <p>Understand the parts before choosing your next computer.</p>
+ </div>
+ <div class="cards">
+  <div class="guide-item"><h3>Graphics card</h3><p>The GPU creates the graphics in games. It is a major factor in gaming performance.</p></div>
+  <div class="guide-item"><h3>Processor</h3><p>The CPU handles instructions and game calculations. It helps keep gameplay smooth.</p></div>
+  <div class="guide-item"><h3>RAM</h3><p>RAM is short-term working memory. 16GB is a common gaming starting point; 32GB gives more room for multitasking.</p></div>
+  <div class="guide-item"><h3>Storage</h3><p>An SSD stores your games and files. More storage means more room for games.</p></div>
+  <div class="guide-item"><h3>Power supply</h3><p>The power supply provides electricity to the PC. Check its quality and capacity.</p></div>
+  <div class="guide-item"><h3>Cooling</h3><p>Fans and coolers help keep temperatures under control and maintain performance.</p></div>
+ </div>
+</section>
+
+</main>
+
+<footer><span>FRAMECHECK</span> | Compare smarter. Game better.</footer>
+
+<script>
+"use strict";
+
+/* PC DATA */
+const pcs = [
+ {name:"ASUS TUF TM500MHC",price:1349.99,gpu:"RTX 3050",cpu:"AMD Ryzen 5 220",ram:"16GB",stor
+  
