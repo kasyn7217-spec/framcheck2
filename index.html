@@ -116,57 +116,45 @@ Select PCs using the compare buttons.
 
 <script>
 
+
 const pcs=[
-
-{name:"Budget Gaming PC",price:500,gpu:"RX 6600",cpu:"Ryzen 5 3600",ram:"16GB",fps:"90–160"},
-
-{name:"Starter Gaming PC",price:650,gpu:"GTX 1660 Super",cpu:"Ryzen 5 5600",ram:"16GB",fps:"80–140"},
-
-{name:"Mid Range Gaming PC",price:800,gpu:"RTX 3060",cpu:"Ryzen 5 5600",ram:"16GB",fps:"120–200"},
-
-{name:"Performance Gaming PC",price:1000,gpu:"RTX 4060",cpu:"Ryzen 5 5600",ram:"32GB",fps:"160–240"},
-
-{name:"Advanced Gaming PC",price:1300,gpu:"RTX 4060 Ti",cpu:"Ryzen 7 5700X",ram:"32GB",fps:"180–280"},
-
-{name:"High Performance PC",price:1500,gpu:"RTX 4070",cpu:"Ryzen 7 7700",ram:"32GB",fps:"220–350"}
-
+{name:"Budget Gaming PC",price:500,gpu:"RX 6600",cpu:"Ryzen 5 3600",ram:"16GB",fps:"90–160",store:"Example listing",link:"#",image:"https://placehold.co/400x250?text=Gaming+PC"},
+{name:"Starter Gaming PC",price:650,gpu:"GTX 1660 Super",cpu:"Ryzen 5 5600",ram:"16GB",fps:"80–140",store:"Example listing",link:"#",image:"https://placehold.co/400x250?text=Gaming+PC"},
+{name:"Mid Range Gaming PC",price:800,gpu:"RTX 3060",cpu:"Ryzen 5 5600",ram:"16GB",fps:"120–200",store:"Example listing",link:"#",image:"https://placehold.co/400x250?text=Gaming+PC"},
+{name:"Performance Gaming PC",price:1000,gpu:"RTX 4060",cpu:"Ryzen 5 5600",ram:"32GB",fps:"160–240",store:"Example listing",link:"#",image:"https://placehold.co/400x250?text=Gaming+PC"},
+{name:"Advanced Gaming PC",price:1300,gpu:"RTX 4060 Ti",cpu:"Ryzen 7 5700X",ram:"32GB",fps:"180–280",store:"Example listing",link:"#",image:"https://placehold.co/400x250?text=Gaming+PC"},
+{name:"High Performance PC",price:1500,gpu:"RTX 4070",cpu:"Ryzen 7 7700",ram:"32GB",fps:"220–350",store:"Example listing",link:"#",image:"https://placehold.co/400x250?text=Gaming+PC"}
 ];
+
 
 let selected=[];
 
+
 function showPCs(){
-
 const search=document.getElementById("search").value.toLowerCase();
-
 const budget=Number(document.getElementById("budget").value);
 
 const filtered=pcs.filter(pc=>
-
 (pc.name+" "+pc.gpu+" "+pc.cpu).toLowerCase().includes(search)&&pc.price<=budget
-
 );
 
 document.getElementById("results").innerHTML=filtered.map(pc=>`
-
 <div class="card">
-
+<img src="${pc.image}" alt="${pc.name}" style="width:100%;border-radius:10px">
 <h2>${pc.name}</h2>
-
 <div class="price">$${pc.price} CAD</div>
-
 <div class="stat">Graphics: ${pc.gpu}</div>
-
 <div class="stat">Processor: ${pc.cpu}</div>
-
 <div class="stat">Memory: ${pc.ram}</div>
-
 <div class="stat">Estimated Fortnite FPS: ${pc.fps}</div>
-
-<button class="compare" onclick="addCompare('${pc.name}')">Compare PC</button>
-
-</div>`).join("")||"No PCs found.";
-
+<div class="stat">Store: ${pc.store}</div>
+<a href="${pc.link}" target="_blank" style="color:#55b5ff">View listing</a>
+<br><br>
+<button onclick="addCompare('${pc.name}')">Compare PC</button>
+</div>
+`).join("")||"No PCs found.";
 }
+
 
 function addCompare(name){
 
