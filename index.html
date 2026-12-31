@@ -510,6 +510,178 @@ function renderCompare() {
 }
 renderPCs();
 
+function toggleCompare(index) {
+  if (selected.includes(index)) {
+    selected = selected.filter(i => i !== index);
+  } else {
+    selected.push(index);
+  }
+
+
+  renderPCs();
+  renderCompare();
+}
+
+
+function renderCompare() {
+  const box = document.getElementById("compareList");
+
+
+  if (selected.length < 2) {
+    box.innerHTML = "Select at least 2 PCs to compare.";
+    return;
+  }
+
+
+  const chosen = selected.map(i => pcs[i]);
+
+
+  let html = `
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:550px;color:white;">
+        <tr style="background:#202b40;">
+          <th style="padding:14px;text-align:left;">Specification</th>
+          ${chosen.map(pc => `<th style="padding:14px;">${pc.name}</th>`).join("")}
+        </tr>
+  `;
+
+
+  const rows = [
+    ["Price", "price"],
+    ["Graphics card", "gpu"],
+    ["Processor", "cpu"],
+    ["Memory", "ram"],
+    ["Storage", "storage"]
+  ];
+
+
+  rows.forEach(([label, key]) => {
+    const values = chosen.map(pc => pc[key]);
+    const different = new Set(values.map(String)).size > 1;
+
+
+    html += `
+      <tr>
+        <td style="padding:14px;border-bottom:1px solid #444;">${label}</td>
+        ${values.map(value => `
+          <td style="padding:14px;border-bottom:1px solid #444;
+            color:${different ? '#39bdf8' : '#39e75f'};">
+            ${key === "price" ? "$" + Number(value).toFixed(2) + " CAD" : value}
+            ${different ? "" : " ✓ SAME"}
+          </td>
+        `).join("")}
+      </tr>
+    `;
+  });
+
+
+  html += `
+      </table>
+    </div>
+    <h3 style="color:white;">Differences</h3>
+  `;
+
+
+  rows.forEach(([label, key]) => {
+    const values = chosen.map(pc => pc[key]);
+
+
+    if (new Set(values.map(String)).size > 1) {
+      html += `<p style="color:#39bdf8;">${label} is different between these PCs.</p>`;
+    }
+  });
+
+
+  box.innerHTML = html;
+}
+renderPCs();
+
+function toggleCompare(index) {
+  if (selected.includes(index)) {
+    selected = selected.filter(i => i !== index);
+  } else {
+    selected.push(index);
+  }
+
+
+  renderPCs();
+  renderCompare();
+}
+
+
+function renderCompare() {
+  const box = document.getElementById("compareList");
+
+
+  if (selected.length < 2) {
+    box.innerHTML = "Select at least 2 PCs to compare.";
+    return;
+  }
+
+
+  const chosen = selected.map(i => pcs[i]);
+
+
+  let html = `
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:550px;color:white;">
+        <tr style="background:#202b40;">
+          <th style="padding:14px;text-align:left;">Specification</th>
+          ${chosen.map(pc => `<th style="padding:14px;">${pc.name}</th>`).join("")}
+        </tr>
+  `;
+
+
+  const rows = [
+    ["Price", "price"],
+    ["Graphics card", "gpu"],
+    ["Processor", "cpu"],
+    ["Memory", "ram"],
+    ["Storage", "storage"]
+  ];
+
+
+  rows.forEach(([label, key]) => {
+    const values = chosen.map(pc => pc[key]);
+    const different = new Set(values.map(String)).size > 1;
+
+
+    html += `
+      <tr>
+        <td style="padding:14px;border-bottom:1px solid #444;">${label}</td>
+        ${values.map(value => `
+          <td style="padding:14px;border-bottom:1px solid #444;
+            color:${different ? '#39bdf8' : '#39e75f'};">
+            ${key === "price" ? "$" + Number(value).toFixed(2) + " CAD" : value}
+            ${different ? "" : " ✓ SAME"}
+          </td>
+        `).join("")}
+      </tr>
+    `;
+  });
+
+
+  html += `
+      </table>
+    </div>
+    <h3 style="color:white;">Differences</h3>
+  `;
+
+
+  rows.forEach(([label, key]) => {
+    const values = chosen.map(pc => pc[key]);
+
+
+    if (new Set(values.map(String)).size > 1) {
+      html += `<p style="color:#39bdf8;">${label} is different between these PCs.</p>`;
+    }
+  });
+
+
+  box.innerHTML = html;
+}
+renderPCs();
+
   const chosen = selected.map(i => pcs[i]);
 
   let html = `
