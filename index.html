@@ -6,220 +6,456 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FRAMECHECK | Gaming PC Finder</title>
 <style>
+:root {
+  --bg:#080b12;
+  --panel:#111827;
+  --panel2:#182235;
+  --blue:#35aaff;
+  --text:#f4f7ff;
+  --muted:#9baac0;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#090d16;color:#f4f6fb;
- font-family:Arial,sans-serif
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 header{
- padding:28px 18px;text-align:center;
- background:linear-gradient(135deg,#111d36,#142d50);
- border-bottom:2px solid #38a5ff
+  padding:25px 7%;
+  background:#0d1422;
+  border-bottom:1px solid #263751;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
 }
-header h1{font-size:34px;margin:0;color:#48b6ff}
-header p{color:#bdc9d9}
-main{max-width:1100px;margin:auto;padding:22px}
-h2{color:#58baff}
-.controls{
- display:flex;gap:10px;flex-wrap:wrap;margin:18px 0
+.logo{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--blue);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+}
+.hero{
+  padding:65px 7%;
+  background:radial-gradient(circle at 80% 20%,#123d68,#0b1424 55%,#080b12);
+}
+.hero h1{
+  font-size:clamp(35px,6vw,62px);
+  margin:0 0 15px;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  color:var(--muted);
+  font-size:18px;
+  max-width:600px;
+  line-height:1.6;
+}
+.hero button,.primary{
+  background:var(--blue);
+  color:#06101d;
+  border:0;
+  border-radius:8px;
+  padding:13px 20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:35px 20px;
+}
+.section-title{
+  font-size:27px;
+  margin-bottom:8px;
+}
+.subtext{color:var(--muted)}
+.filters{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
 }
 input,select{
- padding:13px;border-radius:9px;
- border:1px solid #33445d;background:#151e2d;
- color:white;flex:1;min-width:150px
+  background:var(--panel);
+  color:white;
+  border:1px solid #33445d;
+  border-radius:8px;
+  padding:14px;
+  flex:1;
+  min-width:180px;
 }
-.pc-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:18px
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
 }
-.pc-card{
- background:#141e2d;border:1px solid #293b55;
- border-radius:13px;padding:16px
+.card{
+  background:var(--panel);
+  border:1px solid #25354c;
+  border-radius:13px;
+  overflow:hidden;
+  transition:.2s;
 }
-.pc-card img{
- width:100%;height:210px;object-fit:contain;
- background:#101722;border-radius:9px
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--blue);
 }
-.pc-card h3{color:#58baff}
-.price{font-size:24px;font-weight:bold}
-.pc-card p{color:#c3cede}
-button{
- padding:11px 15px;border:0;border-radius:8px;
- background:#168bea;color:white;font-weight:bold;
- cursor:pointer;margin:5px 5px 5px 0
+.card-content{padding:18px}
+.tower-area{
+  height:205px;
+  background:linear-gradient(145deg,#1a2940,#0b111c);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
 }
-button:hover{background:#0870c9}
-.buy{display:inline-block;color:#69c4ff;margin:8px 0}
-.compare-box{
- background:#141e2d;padding:16px;border-radius:12px;
- margin-top:25px
+.tower{
+  width:100px;
+  height:155px;
+  border:4px solid #8797ae;
+  border-radius:10px;
+  background:linear-gradient(145deg,#303c50,#101722);
+  position:relative;
+  box-shadow:0 12px 30px #0009;
 }
-footer{text-align:center;color:#8191a8;padding:30px}
+.tower:before{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  height:112px;
+  border:2px solid #64758c;
+  border-radius:5px;
+  background:
+   radial-gradient(circle at 50% 25%,#36b7ff 0 12%,transparent 13%),
+   radial-gradient(circle at 50% 70%,#9b5cff 0 12%,transparent 13%),
+   linear-gradient(135deg,#182a40,#101522);
+}
+.tower:after{
+  content:"";
+  position:absolute;
+  bottom:8px;
+  left:25px;
+  width:40px;
+  height:4px;
+  background:var(--blue);
+  border-radius:5px;
+}
+.tower.white{
+  background:linear-gradient(145deg,#f2f5fa,#aebccc);
+  border-color:#fff;
+}
+.tower.white:before{
+  border-color:#8795a6;
+  background:
+   radial-gradient(circle at 50% 25%,#4bbcff 0 12%,transparent 13%),
+   radial-gradient(circle at 50% 70%,#a76bff 0 12%,transparent 13%),
+   linear-gradient(135deg,#dce7f1,#899bad);
+}
+.tower.black{
+  background:linear-gradient(145deg,#343b49,#080b12);
+}
+.tower.red:after{background:#ff4c5c}
+.tower.purple:after{background:#b66cff}
+.tower.green:after{background:#49e2a0}
+.tag{
+  display:inline-block;
+  color:#7bcaff;
+  background:#102a43;
+  padding:6px 9px;
+  border-radius:5px;
+  font-size:12px;
+  margin-bottom:10px;
+}
+.card h3{margin:5px 0 12px;font-size:19px}
+.price{
+  font-size:25px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.specs{
+  color:#c2cee0;
+  font-size:14px;
+  line-height:1.9;
+}
+.card-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.card-actions a,.card-actions button{
+  flex:1;
+  text-align:center;
+  padding:11px;
+  border-radius:7px;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+}
+.buy{
+  background:var(--blue);
+  color:#06101d;
+}
+.compare{
+  background:#26374e;
+  color:white;
+  border:1px solid #435773;
+}
+.compare.selected{background:#246b4b}
+.compare-area{
+  margin-top:45px;
+  padding:22px;
+  background:var(--panel);
+  border:1px solid #293d59;
+  border-radius:12px;
+}
+.compare-item{
+  padding:12px;
+  border-bottom:1px solid #29384e;
+  line-height:1.8;
+}
+footer{
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid #263751;
+}
+.small{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+@media(max-width:600px){
+ header{padding:20px}
+ nav a{margin-left:10px;font-size:13px}
+ .hero{padding:45px 22px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>FRAMECHECK</h1>
-<p>Find and compare gaming PCs.</p>
+  <div class="logo">FRAMECHECK</div>
+  <nav>
+    <a href="#pcs">Gaming PCs</a>
+    <a href="#compare">Compare</a>
+  </nav>
 </header>
 
+<section class="hero">
+  <h1>FIND YOUR NEXT<br><span>GAMING PC.</span></h1>
+  <p>
+    Compare gaming desktops, check their specifications
+    and find retailer listings all in one place.
+  </p>
+  <button onclick="document.getElementById('pcs').scrollIntoView({behavior:'smooth'})">
+    Explore PCs
+  </button>
+</section>
+
 <main>
-<h2>Gaming PC Finder</h2>
+<section id="pcs">
+  <h2 class="section-title">Gaming PC Finder</h2>
+  <p class="subtext">Explore desktop PCs and compare their hardware.</p>
 
-<div class="controls">
-<input id="search" placeholder="Search PCs or graphics cards..."
- oninput="showPCs()">
-<select id="budget" onchange="showPCs()">
-<option value="99999">All budgets</option>
-<option value="1000">Under $1,000</option>
-<option value="1500">Under $1,500</option>
-<option value="2000">Under $2,000</option>
-<option value="2500">Under $2,500</option>
-</select>
-</div>
+  <div class="filters">
+    <input id="search" placeholder="Search name, GPU or processor..." oninput="renderPCs()">
+    <select id="budget" onchange="renderPCs()">
+      <option value="99999">All prices</option>
+      <option value="1500">Under $1,500</option>
+      <option value="1800">Under $1,800</option>
+      <option value="2000">Under $2,000</option>
+      <option value="2500">Under $2,500</option>
+    </select>
+    <select id="gpu" onchange="renderPCs()">
+      <option value="all">All graphics cards</option>
+      <option value="RTX 3050">RTX 3050</option>
+      <option value="RTX 5060">RTX 5060</option>
+      <option value="RTX 5060 Ti">RTX 5060 Ti</option>
+    </select>
+  </div>
 
-<div id="pcList" class="pc-grid"></div>
+  <div class="grid" id="pcList"></div>
+  <p class="small">
+    Prices are Canadian dollars and may change. Product details
+    should be checked on the retailer's page before purchasing.
+    Tower illustrations are design placeholders, not actual product photos.
+  </p>
+</section>
 
-<div class="compare-box">
-<h2>Compare Your PCs</h2>
-<div id="compareList">Choose PCs to compare.</div>
-</div>
+<section class="compare-area" id="compare">
+  <h2>PC Comparison</h2>
+  <p class="subtext">Select Compare on the PCs you want to compare.</p>
+  <div id="compareList">No PCs selected yet.</div>
+</section>
 </main>
 
-<footer>FRAMECHECK © 2026</footer>
+<footer>
+  <div class="logo">FRAMECHECK</div>
+  <p>Compare. Choose. Game.</p>
+  <p class="small">Independent comparison website. Not affiliated with Best Buy.</p>
+</footer>
 
 <script>
+const storeLink =
+"https://www.bestbuy.ca/en-ca/category/gaming-desktop-computers/30441";
+
 const pcs = [
 {
-name:"ASUS ROG Strix G13",
-price:999.97,
-gpu:"RTX 4060",
-cpu:"Intel Core i5-14400F",
-ram:"16GB",
-storage:"1TB SSD",
-store:"Best Buy Canada",
-link:"https://www.bestbuy.ca/en-ca/category/gaming-desktop-computers/30441"
+ name:"ASUS TUF TM500MHC",
+ price:1349.99,
+ gpu:"RTX 3050",
+ cpu:"AMD Ryzen 5 220",
+ ram:"16GB",
+ storage:"512GB SSD",
+ colour:"black"
 },
 {
-name:"ASUS TUF TM500MHC",
-price:1349.99,
-gpu:"RTX 3050",
-cpu:"AMD Ryzen 5 220",
-ram:"16GB",
-storage:"512GB SSD",
-store:"Best Buy Canada",
-link:"https://www.bestbuy.ca/en-ca/category/gaming-desktop-computers/30441"
+ name:"iBUYPOWER Element Pulse X",
+ price:1699.99,
+ gpu:"RTX 5060",
+ cpu:"AMD Ryzen 7 8700F",
+ ram:"16GB",
+ storage:"1TB SSD",
+ colour:"white"
 },
 {
-name:"Thermaltake LCGS View",
-price:1699.99,
-gpu:"RTX 5060",
-cpu:"AMD Ryzen 7 5700",
-ram:"16GB",
-storage:"1TB SSD",
-store:"Best Buy Canada",
-link:"https://www.bestbuy.ca/en-ca/category/gaming-desktop-computers/30441"
+ name:"MSI Codex R2 AI",
+ price:1799.99,
+ gpu:"RTX 5060",
+ cpu:"Intel Core Ultra 7 265F",
+ ram:"16GB",
+ storage:"1TB SSD",
+ colour:"black"
 },
 {
-name:"MSI Codex R2 AI",
-price:1799.99,
-gpu:"RTX 5060",
-cpu:"Intel Core Ultra 7 265F",
-ram:"16GB",
-storage:"1TB SSD",
-store:"Best Buy Canada",
-link:"https://www.bestbuy.ca/en-ca/product/msi-codex-r2-ai-gaming-pc-intel-core-ultra-7-265f-16gb-ram-1tb-ssd-geforce-rtx-5060-windows-11/19396815"
+ name:"ASUS TUF TM700",
+ price:1899.99,
+ gpu:"RTX 5060",
+ cpu:"AMD Ryzen 7 8700F",
+ ram:"16GB",
+ storage:"1TB SSD",
+ colour:"red"
 },
 {
-name:"ASUS TUF TM700",
-price:1899.99,
-gpu:"RTX 5060",
-cpu:"AMD Ryzen 7 8700F",
-ram:"16GB",
-storage:"1TB SSD",
-store:"Best Buy Canada",
-link:"https://www.bestbuy.ca/en-ca/category/gaming-desktop-computers/30441"
+ name:"Lenovo LOQ Tower",
+ price:1999.99,
+ gpu:"RTX 5060",
+ cpu:"AMD Ryzen 7 8745HX",
+ ram:"32GB",
+ storage:"1TB SSD",
+ colour:"green"
 },
 {
-name:"MSI Codex Z2",
-price:1999.99,
-gpu:"RTX 5060 Ti",
-cpu:"AMD Ryzen 7 8700F",
-ram:"16GB",
-storage:"1TB SSD",
-store:"Best Buy Canada",
-link:"https://www.bestbuy.ca/en-ca/category/gaming-desktop-computers/30441"
+ name:"Lenovo Legion Tower 5i",
+ price:2299.99,
+ gpu:"RTX 5060 Ti",
+ cpu:"Intel Core Ultra 7 265F",
+ ram:"32GB",
+ storage:"1TB SSD",
+ colour:"purple"
 }
 ];
 
-let compared=[];
+let selected = [];
 
-function showPCs(){
- const container=document.getElementById("pcList");
- const search=document.getElementById("search").value.toLowerCase();
- const budget=Number(document.getElementById("budget").value);
- container.innerHTML="";
+function renderPCs(){
+ const list=document.getElementById("pcList");
+ const term=document.getElementById("search").value.toLowerCase();
+ const max=Number(document.getElementById("budget").value);
+ const gpu=document.getElementById("gpu").value;
 
- const filtered=pcs.filter(pc=>
-  (pc.name+" "+pc.gpu+" "+pc.cpu).toLowerCase().includes(search)
-  && pc.price<=budget
+ const results=pcs.filter(pc=>
+  (pc.name+" "+pc.gpu+" "+pc.cpu).toLowerCase().includes(term)
+  && pc.price<=max
+  && (gpu==="all" || pc.gpu===gpu)
  );
 
- filtered.forEach(pc=>{
-  const index=pcs.indexOf(pc);
-  const card=document.createElement("div");
-  card.className="pc-card";
-  card.innerHTML=`
-   <div style="height:210px;display:flex;align-items:center;justify-content:center;background:#101722;border-radius:9px;color:#9fb3cb">
-    PC tower photo coming soon
-   </div>
-   <h3>${pc.name}</h3>
-   <div class="price">$${pc.price.toFixed(2)} CAD</div>
-   <p>Graphics: ${pc.gpu}</p>
-   <p>Processor: ${pc.cpu}</p>
-   <p>Memory: ${pc.ram}</p>
-   <p>Storage: ${pc.storage}</p>
-   <p>Store: ${pc.store}</p>
-   <a class="buy" href="${pc.link}" target="_blank" rel="noopener">View retailer listing ↗</a>
-   <br>
-   <button onclick="addCompare(${index})">Compare</button>
-  `;
-  container.appendChild(card);
- });
+ list.innerHTML="";
 
- if(filtered.length===0){
-  container.innerHTML="<p>No PCs found. Try another search.</p>";
- }
-}
-
-function addCompare(index){
- if(compared.includes(index)){
-  compared=compared.filter(i=>i!==index);
- }else{
-  compared.push(index);
- }
- showCompare();
-}
-
-function showCompare(){
- const box=document.getElementById("compareList");
- if(compared.length===0){
-  box.innerHTML="Choose PCs to compare.";
+ if(results.length===0){
+  list.innerHTML="<p>No PCs found. Try changing your filters.</p>";
   return;
  }
- box.innerHTML=compared.map(index=>{
+
+ results.forEach(pc=>{
+  const index=pcs.indexOf(pc);
+  const chosen=selected.includes(index);
+  const card=document.createElement("article");
+  card.className="card";
+
+  card.innerHTML=`
+   <div class="tower-area">
+    <div class="tower ${pc.colour}"></div>
+   </div>
+   <div class="card-content">
+    <span class="tag">${pc.gpu}</span>
+    <h3>${pc.name}</h3>
+    <div class="price">$${pc.price.toFixed(2)} CAD</div>
+    <div class="specs">
+     Graphics: ${pc.gpu}<br>
+     Processor: ${pc.cpu}<br>
+     Memory: ${pc.ram}<br>
+     Storage: ${pc.storage}
+    </div>
+    <div class="card-actions">
+     <a class="buy" href="${storeLink}" target="_blank" rel="noopener">Find at Best Buy</a>
+     <button class="compare ${chosen?'selected':''}"
+      onclick="toggleCompare(${index})">
+      ${chosen?'Selected ✓':'Compare'}
+     </button>
+    </div>
+   </div>
+  `;
+  list.appendChild(card);
+ });
+}
+
+function toggleCompare(index){
+ if(selected.includes(index)){
+  selected=selected.filter(i=>i!==index);
+ }else{
+  selected.push(index);
+ }
+ renderPCs();
+ renderCompare();
+}
+
+function renderCompare(){
+ const box=document.getElementById("compareList");
+
+ if(selected.length===0){
+  box.innerHTML="No PCs selected yet.";
+  return;
+ }
+
+ box.innerHTML=selected.map(index=>{
   const pc=pcs[index];
-  return `<p><strong>${pc.name}</strong><br>
-  $${pc.price.toFixed(2)} CAD |
-  ${pc.gpu} |
-  ${pc.cpu} |
-  ${pc.ram}
-  <button onclick="addCompare(${index})">Remove</button></p>`;
+  return `
+   <div class="compare-item">
+    <strong>${pc.name}</strong><br>
+    Price: $${pc.price.toFixed(2)} CAD<br>
+    Graphics: ${pc.gpu}<br>
+    Processor: ${pc.cpu}<br>
+    Memory: ${pc.ram}<br>
+    Storage: ${pc.storage}<br>
+    <button onclick="toggleCompare(${index})">Remove</button>
+   </div>
+  `;
  }).join("");
 }
 
-showPCs();
+renderPCs();
 </script>
 </body>
 </html>
