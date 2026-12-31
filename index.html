@@ -432,45 +432,112 @@ function toggleCompare(index){
 }
 
 
+
 function renderCompare() {
   const box = document.getElementById("compareList");
 
-  if (selected.length === 0) {
-    box.innerHTML = "Choose at least two PCs to compare.";
-    return;
-  }
-
-  if (selected.length === 1) {
-    box.innerHTML = "Select one more PC to see their differences.";
+  if (selected.length < 2) {
+    box.innerHTML = `
+      <div style="text-align:center;padding:30px;color:#aaa;">
+        Select at least 2 gaming PCs to compare.
+      </div>
+    `;
     return;
   }
 
   const chosen = selected.map(i => pcs[i]);
 
-  const rows = [
-    { label: "Price", key: "price", better: "lower" },
-    { label: "Graphics card", key: "gpu" },
-    { label: "Processor", key: "cpu" },
-    { label: "Memory", key: "ram", better: "higher" },
-    { label: "Storage", key: "storage", better: "higher" }
-  ];
-
   let html = `
+    <div style="display:grid;
+      grid-template-columns:repeat(${chosen.length},minmax(220px,1fr));
+      gap:15px;overflow-x:auto;padding:5px;">
+  `;
+
+  chosen.forEach((pc, index) => {
+    html += `
+      <div style="background:#151b29;border:1px solid #34415b;
+        border-radius:14px;padding:18px;min-width:220px;">
+        <div style="font-size:13px;color:#39bdf8;">
+          GAMING PC ${index + 1}
+        </div>
+        <h3 style="color:white;">${pc.name}</h3>
+        <div style="font-size:25px;font-weight:bold;color:#39e75f;">
+          $${Number(pc.price).toFixed(2)}
+        </div>
+        <div style="color:#aaa;">CAD</div>
+      </div>
+    `;
+  });
+
+  html += `</div>
+    <h3 style="color:white;margin-top:25px;">Specification differences</h3>
     <div style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;min-width:500px;">
-        <tr>
-          <th style="padding:12px;text-align:left;">Specification</th>
+      <table style="width:100%;min-width:550px;
+        border-collapse:collapse;color:white;">
+        <tr style="background:#202b40;">
+          <th style="padding:14px;text-align:left;">Feature</th>
           ${chosen.map(pc => `
-            <th style="padding:12px;text-align:left;">${pc.name}</th>
+            <th style="padding:14px;text-align:left;">${pc.name}</th>
           `).join("")}
         </tr>
   `;
 
-  rows.forEach(row => {
-    const values = chosen.map(pc => pc[row.key]);
-    let best = null;
+  const rows = [
+    ["Price", "price"],
+    ["Graphics card", "gpu"],
+    ["Processor", "cpu"],
+    ["Memory", "ram"],
+    ["Storage", "storage"]
+  ];
 
-    if (row.better) {
+  rows.forEach(([label, key]) => {
+    const values = chosen.map(pc => pc[key]);
+    const different = new Set(values.map(String)).size > 1;
+
+    html += `
+      <tr style="background:#151b29;">
+        <td style="padding:14px;border-bottom:1px solid #34415b;">
+          <strong>${label}</strong>
+        </td>
+        ${values.map(value => `
+          <td style="padding:14px;border-bottom:1px solid #34415b;
+            color:${different ? '#39bdf8' : '#39e75f'};">
+            ${key === "price"
+              ? "$" + Number(value).toFixed(2) + " CAD"
+              : value}
+            ${different ? "" : " ✓ SAME"}
+          </td>
+        `).join("")}
+      </tr>
+    `;
+  });
+
+  html += `
+      </table>
+    </div>
+    <h3 style="color:white;margin-top:25px;">What's different?</h3>
+    <div style="background:#151b29;padding:18px;border-radius:12px;">
+  `;
+
+  rows.forEach(([label, key]) => {
+    const values = chosen.map(pc => pc[key]);
+    if (new Set(values.map(String)).size > 1) {
+      html += `
+        <p style="color:white;">
+          <strong style="color:#39bdf8;">${label}:</strong>
+          ${chosen.map(pc => pc.name + ": " +
+            (key === "price"
+              ? "$" + Number(pc[key]).toFixed(2)
+              : pc[key])).join(" vs ")}
+        </p>
+      `;
+    }
+  });
+
+  html += `</div>`;
+  box.innerHTML = html;
+}
+
       const numbers = values.map(v => parseFloat(v));
       best = row.better === "lower"
         ? Math.min(...numbers)
