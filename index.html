@@ -538,65 +538,7 @@ function renderCompare() {
   box.innerHTML = html;
 }
 
-      const numbers = values.map(v => parseFloat(v));
-      best = row.better === "lower"
-        ? Math.min(...numbers)
-        : Math.max(...numbers);
-    }
 
-    html += `<tr>
-      <td style="padding:12px;border-top:1px solid #444;">
-        <strong>${row.label}</strong>
-      </td>`;
-
-    values.forEach(value => {
-      const number = parseFloat(value);
-      const isBest = row.better && number === best;
-
-      html += `
-        <td style="padding:12px;border-top:1px solid #444;
-          color:${isBest ? '#39e75f' : 'white'};">
-          ${row.key === "price"
-            ? "$" + Number(value).toFixed(2) + " CAD"
-            : value}
-          ${isBest ? " ★" : ""}
-        </td>
-      `;
-    });
-
-    html += "</tr>";
-  });
-
-  html += `
-      </table>
-    </div>
-    <p style="color:#aaa;font-size:13px;">
-      ★ Lower price or higher memory/storage. GPU and CPU
-      names are shown without guessing which performs better.
-    </p>
-  `;
-
-  box.innerHTML = html;
-}
-
-
- box.innerHTML=selected.map(index=>{
-  const pc=pcs[index];
-  return `
-   <div class="compare-item">
-    <strong>${pc.name}</strong><br>
-    Price: $${pc.price.toFixed(2)} CAD<br>
-    Graphics: ${pc.gpu}<br>
-    Processor: ${pc.cpu}<br>
-    Memory: ${pc.ram}<br>
-    Storage: ${pc.storage}<br>
-    <button onclick="toggleCompare(${index})">Remove</button>
-   </div>
-  `;
- }).join("");
-}
-
-renderPCs();
 </script>
 </body>
 </html>
