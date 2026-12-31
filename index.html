@@ -431,13 +431,87 @@ function toggleCompare(index){
  renderCompare();
 }
 
-function renderCompare(){
- const box=document.getElementById("compareList");
 
- if(selected.length===0){
-  box.innerHTML="No PCs selected yet.";
-  return;
- }
+function renderCompare() {
+  const box = document.getElementById("compareList");
+
+  if (selected.length === 0) {
+    box.innerHTML = "Choose at least two PCs to compare.";
+    return;
+  }
+
+  if (selected.length === 1) {
+    box.innerHTML = "Select one more PC to see their differences.";
+    return;
+  }
+
+  const chosen = selected.map(i => pcs[i]);
+
+  const rows = [
+    { label: "Price", key: "price", better: "lower" },
+    { label: "Graphics card", key: "gpu" },
+    { label: "Processor", key: "cpu" },
+    { label: "Memory", key: "ram", better: "higher" },
+    { label: "Storage", key: "storage", better: "higher" }
+  ];
+
+  let html = `
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:500px;">
+        <tr>
+          <th style="padding:12px;text-align:left;">Specification</th>
+          ${chosen.map(pc => `
+            <th style="padding:12px;text-align:left;">${pc.name}</th>
+          `).join("")}
+        </tr>
+  `;
+
+  rows.forEach(row => {
+    const values = chosen.map(pc => pc[row.key]);
+    let best = null;
+
+    if (row.better) {
+      const numbers = values.map(v => parseFloat(v));
+      best = row.better === "lower"
+        ? Math.min(...numbers)
+        : Math.max(...numbers);
+    }
+
+    html += `<tr>
+      <td style="padding:12px;border-top:1px solid #444;">
+        <strong>${row.label}</strong>
+      </td>`;
+
+    values.forEach(value => {
+      const number = parseFloat(value);
+      const isBest = row.better && number === best;
+
+      html += `
+        <td style="padding:12px;border-top:1px solid #444;
+          color:${isBest ? '#39e75f' : 'white'};">
+          ${row.key === "price"
+            ? "$" + Number(value).toFixed(2) + " CAD"
+            : value}
+          ${isBest ? " ★" : ""}
+        </td>
+      `;
+    });
+
+    html += "</tr>";
+  });
+
+  html += `
+      </table>
+    </div>
+    <p style="color:#aaa;font-size:13px;">
+      ★ Lower price or higher memory/storage. GPU and CPU
+      names are shown without guessing which performs better.
+    </p>
+  `;
+
+  box.innerHTML = html;
+}
+
 
  box.innerHTML=selected.map(index=>{
   const pc=pcs[index];
