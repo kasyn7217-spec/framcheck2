@@ -4,263 +4,393 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRAMECHECK - Gaming PC Finder</title>
+<title>FRAMECHECK | Gaming PC Finder</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  background: #080c14;
-  color: white;
+  background: #090909;
+  color: #f5f5f5;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 22px;
-  background: #101827;
-  border-bottom: 1px solid #263751;
+  background: #111;
+  border-bottom: 2px solid #e50914;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .logo {
   font-size: 27px;
   font-weight: 900;
-  letter-spacing: 3px;
-  color: #38bdf8;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #ed1724;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #ff303a;
 }
 
 .hero {
-  padding: 55px 20px;
-  text-align: center;
-  background: linear-gradient(135deg,#101827,#102c46);
+  padding: 75px 7% 55px;
+  background:
+    radial-gradient(ellipse at 85% 30%, #520b10 0%, transparent 45%),
+    linear-gradient(120deg, #170707, #090909 70%);
+}
+
+.hero-tag {
+  color: #ff333d;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-size: 42px;
-  margin: 0 0 12px;
+  font-size: clamp(38px, 7vw, 65px);
+  font-weight: 900;
+  max-width: 750px;
+  line-height: 1.05;
+}
+
+.hero h1 span {
+  color: #ed1724;
 }
 
 .hero p {
-  color: #aab8ca;
+  color: #aaa;
+  margin-top: 18px;
+  max-width: 550px;
+  line-height: 1.7;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 28px;
+  background: #ed1724;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.hero-button:hover {
+  background: #ff3943;
+  transform: translateY(-2px);
 }
 
 main {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
-  padding: 25px 16px;
+  padding: 45px 22px;
 }
 
-h2 {
-  margin-top: 35px;
+.section-heading {
+  margin-bottom: 25px;
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
+.section-heading small {
+  color: #ed1724;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.section-heading p {
+  color: #999;
+  margin-top: 8px;
+}
+
+.filters {
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 18px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 12px;
-  margin: 20px 0;
+  margin-bottom: 28px;
 }
 
 input, select {
-  background: #151f30;
+  background: #090909;
+  border: 1px solid #393939;
   color: white;
-  border: 1px solid #354761;
   padding: 13px;
-  border-radius: 8px;
-  font-size: 15px;
+  border-radius: 6px;
+  width: 100%;
+  outline: none;
 }
 
-input {
-  flex: 1;
-  min-width: 190px;
-}
-
-select {
-  min-width: 150px;
+input:focus, select:focus {
+  border-color: #ed1724;
 }
 
 .pc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
 }
 
 .pc-card {
-  background: #121b2a;
-  border: 1px solid #293b55;
-  border-radius: 14px;
-  padding: 18px;
+  background: linear-gradient(145deg, #1b1b1b, #101010);
+  border: 1px solid #303030;
+  border-radius: 11px;
+  overflow: hidden;
+  transition: .2s;
 }
 
-.pc-card h3 {
-  min-height: 42px;
+.pc-card:hover {
+  border-color: #ed1724;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px #e5091420;
 }
 
-.pc-card p {
-  color: #b6c3d4;
-  line-height: 1.6;
-}
-
-.price {
-  color: #39e75f;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.tower-area {
-  height: 155px;
+.pc-art {
+  height: 175px;
+  background: radial-gradient(circle, #3b1013, #171010 65%, #111);
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: #0b1220;
-  border-radius: 10px;
-  margin-bottom: 15px;
-}
-
-.tower {
-  width: 78px;
-  height: 125px;
-  border: 3px solid #60738e;
-  border-radius: 9px;
-  background: linear-gradient(145deg,#26364d,#090e18);
-  box-shadow: inset 0 0 18px #38bdf855,0 0 15px #38bdf833;
+  align-items: center;
   position: relative;
 }
 
-.tower:before {
+.pc-art::after {
+  content: "FRAMECHECK";
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #754044;
+}
+
+.tower {
+  width: 82px;
+  height: 125px;
+  border: 4px solid #555;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #303030, #090909);
+  box-shadow: 0 0 25px #ed172455;
+  position: relative;
+}
+
+.tower::before {
   content: "";
   position: absolute;
-  top: 13px;
-  left: 12px;
   width: 47px;
   height: 47px;
-  border: 3px solid #38bdf8;
+  border: 4px solid #ed1724;
   border-radius: 50%;
-  box-shadow: 0 0 12px #38bdf8;
+  top: 13px;
+  left: 13px;
+  box-shadow: 0 0 12px #ed1724;
 }
 
-.tower:after {
+.tower::after {
   content: "";
   position: absolute;
-  bottom: 12px;
-  left: 13px;
-  width: 45px;
-  height: 4px;
-  background: #38bdf8;
-  box-shadow: 0 -9px #38bdf8;
+  width: 9px;
+  height: 9px;
+  background: #ed1724;
+  border-radius: 50%;
+  bottom: 13px;
+  left: 32px;
+  box-shadow: 0 0 9px #ed1724;
 }
 
-.tower.white {
-  background: linear-gradient(145deg,#fff,#9caabd);
-  border-color: white;
+.pc-info {
+  padding: 19px;
 }
 
-.tower.red:before {
-  border-color: #ff4545;
-  box-shadow: 0 0 12px red;
+.pc-info h3 {
+  font-size: 17px;
+  min-height: 40px;
 }
 
-.tower.red:after {
-  background: #ff4545;
-  box-shadow: 0 -9px #ff4545;
+.price {
+  color: #ff343e;
+  font-size: 24px;
+  font-weight: 900;
+  margin: 12px 0;
 }
 
-.tower.purple:before {
-  border-color: #bd6bff;
-  box-shadow: 0 0 12px #bd6bff;
+.specs {
+  border-top: 1px solid #303030;
+  padding-top: 13px;
 }
 
-.tower.purple:after {
-  background: #bd6bff;
-  box-shadow: 0 -9px #bd6bff;
+.specs p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 8px 0;
 }
 
-.tower.green:before {
-  border-color: #39e75f;
-  box-shadow: 0 0 12px #39e75f;
-}
-
-.tower.green:after {
-  background: #39e75f;
-  box-shadow: 0 -9px #39e75f;
-}
-
-button {
-  background: #168bd0;
+.specs strong {
   color: white;
-  border: 0;
-  padding: 12px 15px;
-  border-radius: 8px;
+}
+
+.compare-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  color: #eee;
+  font-size: 13px;
   cursor: pointer;
-  font-weight: bold;
 }
 
-button:hover {
-  background: #0875b8;
-}
-
-button.selected {
-  background: #238b48;
+.compare-check input {
+  width: 17px;
+  accent-color: #ed1724;
 }
 
 .compare-section {
-  margin-top: 45px;
-  padding: 20px;
-  background: #101827;
-  border: 1px solid #293b55;
-  border-radius: 14px;
+  margin-top: 65px;
+  padding: 28px;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 12px;
 }
 
-.compare-scroll {
+.compare-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.compare-top p {
+  color: #999;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.clear-button {
+  background: transparent;
+  color: #ff424a;
+  border: 1px solid #ed1724;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.compare-empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #888;
+  line-height: 1.8;
+}
+
+.compare-table-wrap {
   overflow-x: auto;
 }
 
-.compare-table {
+table {
   width: 100%;
-  min-width: 550px;
   border-collapse: collapse;
-  margin-top: 15px;
+  min-width: 550px;
 }
 
-.compare-table th,
-.compare-table td {
-  padding: 15px;
+th, td {
   text-align: left;
-  border-bottom: 1px solid #34445d;
+  padding: 15px;
+  border-bottom: 1px solid #333;
+  font-size: 14px;
 }
 
-.compare-table th {
-  background: #202e43;
+th {
+  color: #ff454d;
+  background: #1d1011;
 }
 
-.compare-table td.different {
-  color: #38bdf8;
+td:first-child {
+  color: #aaa;
   font-weight: bold;
 }
 
-.compare-table td.same {
-  color: #39e75f;
+.difference {
+  margin-top: 24px;
+  background: #1c1011;
+  border-left: 3px solid #ed1724;
+  padding: 17px;
+  border-radius: 5px;
 }
 
-.difference {
-  background: #151f30;
-  border-radius: 9px;
-  padding: 14px;
-  margin-top: 12px;
-  color: #d4dfed;
+.difference h3 {
+  margin-bottom: 12px;
+  color: #ff424a;
+}
+
+.difference p {
+  color: #ccc;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 7px 0;
 }
 
 footer {
   text-align: center;
-  padding: 30px;
-  color: #8494a9;
+  padding: 30px 15px;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 12px;
+  margin-top: 50px;
 }
 
-@media(max-width:600px) {
-  .hero h1 {
-    font-size: 32px;
+footer span {
+  color: #ed1724;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .compare-section {
+    padding: 18px;
   }
 }
 </style>
@@ -269,254 +399,119 @@ footer {
 <body>
 
 <header>
-  <div class="logo">FRAMECHECK</div>
+  <div class="logo">FRAME<span>CHECK</span></div>
+  <nav>
+    <a href="#pcs">Gaming PCs</a>
+    <a href="#compare">Compare</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <h1>Find Your Gaming PC</h1>
-  <p>Search, compare and find the right gaming PC.</p>
+  <div class="hero-tag">THE GAMING PC FINDER</div>
+  <h1>FIND YOUR NEXT <span>GAMING PC.</span></h1>
+  <p>Compare gaming computers, check their specifications, and find the setup that gives you the performance you want.</p>
+  <a class="hero-button" href="#pcs">EXPLORE PCS</a>
 </section>
 
 <main>
 
-<h2>Gaming PC Finder</h2>
+<section id="pcs">
+  <div class="section-heading">
+    <small>EXPLORE THE LINEUP</small>
+    <h2>Gaming PCs</h2>
+    <p>Search, filter, and select computers to compare.</p>
+  </div>
 
-<div class="controls">
-  <input id="search" placeholder="Search gaming PCs..." oninput="renderPCs()">
+  <div class="filters">
+    <input id="search" placeholder="Search gaming PCs..." oninput="renderPCs()">
 
-  <select id="budget" onchange="renderPCs()">
-    <option value="all">All budgets</option>
-    <option value="1500">Under $1,500</option>
-    <option value="1800">Under $1,800</option>
-    <option value="2000">Under $2,000</option>
-  </select>
+    <select id="budget" onchange="renderPCs()">
+      <option value="all">All prices</option>
+      <option value="1500">Under $1,500</option>
+      <option value="1800">Under $1,800</option>
+      <option value="2000">Under $2,000</option>
+    </select>
 
-  <select id="gpuFilter" onchange="renderPCs()">
-    <option value="all">All graphics cards</option>
-    <option value="RTX 3050">RTX 3050</option>
-    <option value="RTX 5060">RTX 5060</option>
-    <option value="RTX 5060 Ti">RTX 5060 Ti</option>
-  </select>
-</div>
+    <select id="gpuFilter" onchange="renderPCs()">
+      <option value="all">All graphics cards</option>
+      <option value="RTX 3050">RTX 3050</option>
+      <option value="RTX 5060">RTX 5060</option>
+      <option value="RTX 5060 Ti">RTX 5060 Ti</option>
+    </select>
+  </div>
 
-<div id="pcList" class="pc-grid"></div>
+  <div class="pc-grid" id="pcList"></div>
+</section>
 
-<section class="compare-section">
-  <h2>Compare Gaming PCs</h2>
-  <p style="color:#aab8ca;">
-    Select at least two PCs above to compare them side by side.
-  </p>
+<section class="compare-section" id="compare">
+  <div class="compare-top">
+    <div>
+      <div class="section-heading">
+        <small>MAKE YOUR DECISION</small>
+        <h2>PC Comparison</h2>
+        <p>Choose up to three PCs to see their differences.</p>
+      </div>
+    </div>
+    <button class="clear-button" onclick="clearCompare()">Clear comparison</button>
+  </div>
+
   <div id="compareList">
-    No PCs selected yet.
+    <div class="compare-empty">
+      <h3>No PCs selected yet</h3>
+      Select the compare boxes on the PC cards above.
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  FRAMECHECK Gaming PC Comparison
+  <span>FRAMECHECK</span> | Gaming PC Comparison
 </footer>
 
 <script>
-
 const pcs = [
-  {
-    name: "ASUS TUF TM500MHC",
-    price: 1349.99,
-    gpu: "RTX 3050",
-    cpu: "AMD Ryzen 5 220",
-    ram: "16GB",
-    storage: "512GB SSD",
-    colour: "black"
-  },
-  {
-    name: "iBUYPOWER Element Pulse X",
-    price: 1699.99,
-    gpu: "RTX 5060",
-    cpu: "AMD Ryzen 7 8700F",
-    ram: "16GB",
-    storage: "1TB SSD",
-    colour: "white"
-  },
-  {
-    name: "MSI Codex R2 AI",
-    price: 1799.99,
-    gpu: "RTX 5060",
-    cpu: "Intel Core Ultra 7 265F",
-    ram: "16GB",
-    storage: "1TB SSD",
-    colour: "black"
-  },
-  {
-    name: "ASUS TUF TM700",
-    price: 1899.99,
-    gpu: "RTX 5060",
-    cpu: "AMD Ryzen 7 8700F",
-    ram: "16GB",
-    storage: "1TB SSD",
-    colour: "red"
-  },
-  {
-    name: "Lenovo LOQ Tower",
-    price: 1999.99,
-    gpu: "RTX 5060",
-    cpu: "AMD Ryzen 7 8745HX",
-    ram: "32GB",
-    storage: "1TB SSD",
-    colour: "green"
-  },
-  {
-    name: "Lenovo Legion Tower 5i",
-    price: 2299.99,
-    gpu: "RTX 5060 Ti",
-    cpu: "Intel Core Ultra 7 265F",
-    ram: "32GB",
-    storage: "1TB SSD",
-    colour: "purple"
-  }
+ {name:"ASUS TUF TM500MHC",price:1349.99,gpu:"RTX 3050",cpu:"AMD Ryzen 5 220",ram:"16GB",storage:"512GB SSD",colour:"black"},
+ {name:"iBUYPOWER Element Pulse X",price:1699.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8700F",ram:"16GB",storage:"1TB SSD",colour:"white"},
+ {name:"MSI Codex R2 AI",price:1799.99,gpu:"RTX 5060",cpu:"Intel Core Ultra 7 265F",ram:"16GB",storage:"1TB SSD",colour:"black"},
+ {name:"ASUS TUF TM700",price:1899.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8700F",ram:"16GB",storage:"1TB SSD",colour:"red"},
+ {name:"Lenovo LOQ Tower",price:1999.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8745HX",ram:"32GB",storage:"1TB SSD",colour:"green"},
+ {name:"Lenovo Legion Tower 5i",price:2299.99,gpu:"RTX 5060 Ti",cpu:"Intel Core Ultra 7 265F",ram:"32GB",storage:"1TB SSD",colour:"purple"}
 ];
 
 let selected = [];
 
 function renderPCs() {
-  const list = document.getElementById("pcList");
+  const box = document.getElementById("pcList");
   const search = document.getElementById("search").value.toLowerCase();
   const budget = document.getElementById("budget").value;
   const gpu = document.getElementById("gpuFilter").value;
 
-  const filtered = pcs.map((pc,index)=>({pc,index})).filter(({pc})=>{
-    return (
-      (pc.name.toLowerCase().includes(search) ||
-       pc.gpu.toLowerCase().includes(search) ||
-       pc.cpu.toLowerCase().includes(search)) &&
-      (budget === "all" || pc.price <= Number(budget)) &&
-      (gpu === "all" || pc.gpu === gpu)
-    );
+  const filtered = pcs.map((pc,index) => ({...pc,index})).filter(pc => {
+    return pc.name.toLowerCase().includes(search) &&
+      (budget === "all" || pc.price < Number(budget)) &&
+      (gpu === "all" || pc.gpu === gpu);
   });
 
-  if (filtered.length === 0) {
-    list.innerHTML = "<p>No PCs found.</p>";
+  if (!filtered.length) {
+    box.innerHTML = '<div class="compare-empty">No PCs found. Try changing your filters.</div>';
     return;
   }
 
-  list.innerHTML = filtered.map(({pc,index})=>`
-    <div class="pc-card">
-      <div class="tower-area">
-        <div class="tower ${pc.colour}"></div>
+  box.innerHTML = filtered.map(pc => `
+    <article class="pc-card">
+      <div class="pc-art">
+        <div class="tower"></div>
       </div>
-
-      <h3>${pc.name}</h3>
-      <div class="price">$${pc.price.toFixed(2)} CAD</div>
-
-      <p>
-        Graphics: ${pc.gpu}<br>
-        Processor: ${pc.cpu}<br>
-        Memory: ${pc.ram}<br>
-        Storage: ${pc.storage}
-      </p>
-
-      <button
-        class="${selected.includes(index) ? "selected" : ""}"
-        onclick="toggleCompare(${index})">
-        ${selected.includes(index) ? "Remove from compare" : "Compare PC"}
-      </button>
-    </div>
-  `).join("");
-}
-
-function toggleCompare(index) {
-  if (selected.includes(index)) {
-    selected = selected.filter(i=>i!==index);
-  } else {
-    selected.push(index);
-  }
-
-  renderPCs();
-  renderCompare();
-}
-
-function renderCompare() {
-  const box = document.getElementById("compareList");
-
-  if (selected.length < 2) {
-    box.innerHTML = "Select at least 2 PCs to compare.";
-    return;
-  }
-
-  const chosen = selected.map(i=>pcs[i]);
-
-  const rows = [
-    ["Price","price"],
-    ["Graphics card","gpu"],
-    ["Processor","cpu"],
-    ["Memory","ram"],
-    ["Storage","storage"]
-  ];
-
-  let html = `
-    <div class="compare-scroll">
-    <table class="compare-table">
-      <tr>
-        <th>Specification</th>
-        ${chosen.map(pc=>`<th>${pc.name}</th>`).join("")}
-      </tr>
-  `;
-
-  rows.forEach(([label,key])=>{
-    const values = chosen.map(pc=>pc[key]);
-    const different = new Set(values.map(String)).size > 1;
-
-    html += `
-      <tr>
-        <td><strong>${label}</strong></td>
-        ${values.map(value=>`
-          <td class="${different ? "different" : "same"}">
-            ${key === "price"
-              ? "$"+Number(value).toFixed(2)+" CAD"
-              : value}
-            ${different ? "" : " ✓ SAME"}
-          </td>
-        `).join("")}
-      </tr>
-    `;
-  });
-
-  html += `</table></div><h3>What's different?</h3>`;
-
-  rows.forEach(([label,key])=>{
-    const values = chosen.map(pc=>pc[key]);
-
-    if (new Set(values.map(String)).size > 1) {
-      html += `
-        <div class="difference">
-          <strong>${label}:</strong><br>
-          ${chosen.map(pc=>pc.name+": "+
-            (key==="price"
-              ? "$"+Number(pc[key]).toFixed(2)
-              : pc[key])).join("<br>")}
+      <div class="pc-info">
+        <h3>${pc.name}</h3>
+        <div class="price">$${pc.price.toLocaleString("en-CA",{minimumFractionDigits:2})}</div>
+        <div class="specs">
+          <p>Graphics: <strong>${pc.gpu}</strong></p>
+          <p>Processor: <strong>${pc.cpu}</strong></p>
+          <p>Memory: <strong>${pc.ram}</strong></p>
+          <p>Storage: <strong>${pc.storage}</strong></p>
+          <p>Colour: <strong>${pc.colour}</strong></p>
         </div>
-      `;
-    }
-  });
-
-  html += `
-    <div style="margin-top:15px;">
-      <button onclick="clearCompare()">Clear comparison</button>
-    </div>
-  `;
-
-  box.innerHTML = html;
-}
-
-function clearCompare() {
-  selected = [];
-  renderPCs();
-  renderCompare();
-}
-
-renderPCs();
-renderCompare();
-
-</script>
-</body>
-</html>
+        <label class="compare-check">
+          <input type="ch
