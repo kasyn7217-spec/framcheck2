@@ -7,391 +7,142 @@
 <title>FRAMECHECK | Gaming PC Finder</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #090909;
-  color: #f5f5f5;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #111;
-  border-bottom: 2px solid #e50914;
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  color: #ed1724;
-}
-
-nav a {
-  color: #ddd;
-  text-decoration: none;
-  margin-left: 22px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #ff303a;
-}
-
-.hero {
-  padding: 75px 7% 55px;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
   background:
-    radial-gradient(ellipse at 85% 30%, #520b10 0%, transparent 45%),
-    linear-gradient(120deg, #170707, #090909 70%);
+    radial-gradient(ellipse at 5% 15%,#a00012 0%,transparent 38%),
+    radial-gradient(ellipse at 95% 38%,#85000b 0%,transparent 38%),
+    radial-gradient(ellipse at 10% 85%,#75000b 0%,transparent 38%),
+    #080808;
+  color:#f5f5f5;font-family:Arial,sans-serif;
 }
-
-.hero-tag {
-  color: #ff333d;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
+header{
+  background:#090909ed;border-bottom:2px solid #ed1724;
+  padding:20px 6%;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px;
+  box-shadow:0 5px 30px #ff000033;position:sticky;top:0;z-index:10
 }
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  font-weight: 900;
-  max-width: 750px;
-  line-height: 1.05;
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#ff2532;text-shadow:0 0 15px red}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:#ff3945}
+.hero{
+  padding:85px 7%;background:
+  radial-gradient(ellipse at 78% 45%,#e0001877,transparent 45%),
+  radial-gradient(ellipse at 10% 10%,#8b000088,transparent 50%),
+  linear-gradient(110deg,#190000,#090909 75%);
+  border-bottom:1px solid #ff172455
 }
-
-.hero h1 span {
-  color: #ed1724;
+.tag{color:#ff454d;font-size:12px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(40px,7vw,70px);max-width:800px;margin:18px 0;line-height:1.05}
+.red{color:#ff2634;text-shadow:0 0 24px #ff172488}
+.hero p{color:#bbb;line-height:1.7;max-width:570px}
+.button{
+  display:inline-block;background:#ed1724;color:white;border:0;
+  padding:12px 18px;border-radius:5px;text-decoration:none;
+  font-weight:bold;cursor:pointer;transition:.2s
 }
-
-.hero p {
-  color: #aaa;
-  margin-top: 18px;
-  max-width: 550px;
-  line-height: 1.7;
+.button:hover{background:#ff3945;box-shadow:0 0 20px #ff172477}
+.button.secondary{background:#292020;border:1px solid #733039}
+.button.small{padding:9px 12px;font-size:12px}
+main{max-width:1300px;margin:auto;padding:45px 22px}
+section{scroll-margin-top:90px;margin-bottom:65px}
+.section-heading{margin-bottom:23px}
+.section-heading small{color:#ff3945;font-weight:bold;letter-spacing:2px}
+.section-heading h2{font-size:30px;margin-top:8px}
+.section-heading p{color:#aaa;margin-top:8px;line-height:1.6}
+.filters{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+  background:#190b0b;border:1px solid #702027;padding:17px;
+  border-radius:10px;margin-bottom:25px;box-shadow:0 0 30px #e0001822
 }
-
-.hero-button {
-  display: inline-block;
-  margin-top: 28px;
-  background: #ed1724;
-  color: white;
-  padding: 14px 25px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .2s;
+input,select{
+  width:100%;padding:13px;background:#090909;
+  border:1px solid #603034;color:white;border-radius:6px
 }
-
-.hero-button:hover {
-  background: #ff3943;
-  transform: translateY(-2px);
+input:focus,select:focus{outline:1px solid #ff2634}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px}
+.pc-card{
+  background:linear-gradient(145deg,#241010,#101010);
+  border:1px solid #592126;border-radius:11px;overflow:hidden;
+  box-shadow:0 0 22px #e000181c;transition:.2s
 }
-
-main {
-  max-width: 1250px;
-  margin: auto;
-  padding: 45px 22px;
+.pc-card:hover{border-color:#ff1724;transform:translateY(-4px);box-shadow:0 0 30px #ff172455}
+.pc-art{
+  height:165px;display:flex;justify-content:center;align-items:center;
+  background:radial-gradient(circle,#ff172455,transparent 65%),#190909
 }
-
-.section-heading {
-  margin-bottom: 25px;
+.tower{
+  width:80px;height:120px;border:4px solid #777;border-radius:9px;
+  background:linear-gradient(135deg,#333,#090909);
+  box-shadow:0 0 30px #ff172488;position:relative
 }
-
-.section-heading small {
-  color: #ed1724;
-  font-weight: bold;
-  letter-spacing: 2px;
+.tower:before{
+  content:"";position:absolute;width:45px;height:45px;
+  border:4px solid #ff1724;border-radius:50%;top:13px;left:13px;
+  box-shadow:0 0 17px #ff1724
 }
-
-.section-heading h2 {
-  font-size: 30px;
-  margin-top: 8px;
+.tower:after{
+  content:"";position:absolute;width:8px;height:8px;
+  background:#ff1724;border-radius:50%;bottom:12px;left:32px
 }
-
-.section-heading p {
-  color: #999;
-  margin-top: 8px;
+.pc-info{padding:18px}
+.pc-info h3{font-size:17px;min-height:40px;line-height:1.3}
+.price{font-size:23px;font-weight:900;color:#ff454d;margin:12px 0}
+.specs{border-top:1px solid #482024;padding-top:12px}
+.specs p{color:#aaa;font-size:13px;margin:8px 0}
+.specs strong{color:white}
+.card-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.card-actions button{flex:1}
+.fav-button{
+  background:#241010;color:#ff6670;border:1px solid #79313a;
+  border-radius:5px;padding:10px;cursor:pointer
 }
-
-.filters {
-  background: #151515;
-  border: 1px solid #292929;
-  padding: 18px;
-  border-radius: 10px;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 28px;
+.fav-button.active{background:#64101a;color:white;border-color:#ff2634}
+.compare-check{display:flex;align-items:center;gap:8px;margin-top:15px;font-size:13px;color:#ddd}
+.compare-check input{width:17px;accent-color:#ed1724}
+.panel{
+  background:radial-gradient(ellipse at 50% 0%,#8b000044,transparent 70%),#140909;
+  border:1px solid #76252b;border-radius:12px;padding:25px;
+  box-shadow:0 0 35px #ff000022
 }
-
-input, select {
-  background: #090909;
-  border: 1px solid #393939;
-  color: white;
-  padding: 13px;
-  border-radius: 6px;
-  width: 100%;
-  outline: none;
+.compare-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.muted{color:#999;font-size:13px;line-height:1.6}
+.empty{text-align:center;padding:30px 10px;color:#999;line-height:1.8}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #482024;font-size:14px}
+th{background:#2b090c;color:#ff5962}
+td:first-child{color:#aaa;font-weight:bold}
+.difference{margin-top:22px;background:#26090c;border-left:3px solid #ff1724;padding:17px;border-radius:5px}
+.difference h3{color:#ff5962;margin-bottom:12px}
+.difference p{font-size:13px;color:#ddd;line-height:1.7;margin:7px 0}
+.grid-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.info-card{
+  background:linear-gradient(145deg,#241010,#101010);
+  border:1px solid #592126;border-radius:10px;padding:20px
 }
-
-input:focus, select:focus {
-  border-color: #ed1724;
-}
-
-.pc-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.pc-card {
-  background: linear-gradient(145deg, #1b1b1b, #101010);
-  border: 1px solid #303030;
-  border-radius: 11px;
-  overflow: hidden;
-  transition: .2s;
-}
-
-.pc-card:hover {
-  border-color: #ed1724;
-  transform: translateY(-4px);
-  box-shadow: 0 8px 28px #e5091420;
-}
-
-.pc-art {
-  height: 175px;
-  background: radial-gradient(circle, #3b1013, #171010 65%, #111);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.pc-art::after {
-  content: "FRAMECHECK";
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #754044;
-}
-
-.tower {
-  width: 82px;
-  height: 125px;
-  border: 4px solid #555;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #303030, #090909);
-  box-shadow: 0 0 25px #ed172455;
-  position: relative;
-}
-
-.tower::before {
-  content: "";
-  position: absolute;
-  width: 47px;
-  height: 47px;
-  border: 4px solid #ed1724;
-  border-radius: 50%;
-  top: 13px;
-  left: 13px;
-  box-shadow: 0 0 12px #ed1724;
-}
-
-.tower::after {
-  content: "";
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: #ed1724;
-  border-radius: 50%;
-  bottom: 13px;
-  left: 32px;
-  box-shadow: 0 0 9px #ed1724;
-}
-
-.pc-info {
-  padding: 19px;
-}
-
-.pc-info h3 {
-  font-size: 17px;
-  min-height: 40px;
-}
-
-.price {
-  color: #ff343e;
-  font-size: 24px;
-  font-weight: 900;
-  margin: 12px 0;
-}
-
-.specs {
-  border-top: 1px solid #303030;
-  padding-top: 13px;
-}
-
-.specs p {
-  color: #aaa;
-  font-size: 13px;
-  margin: 8px 0;
-}
-
-.specs strong {
-  color: white;
-}
-
-.compare-check {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 17px;
-  color: #eee;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.compare-check input {
-  width: 17px;
-  accent-color: #ed1724;
-}
-
-.compare-section {
-  margin-top: 65px;
-  padding: 28px;
-  background: #141414;
-  border: 1px solid #333;
-  border-radius: 12px;
-}
-
-.compare-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.compare-top p {
-  color: #999;
-  font-size: 13px;
-  margin-top: 6px;
-}
-
-.clear-button {
-  background: transparent;
-  color: #ff424a;
-  border: 1px solid #ed1724;
-  padding: 10px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.compare-empty {
-  text-align: center;
-  padding: 35px 10px;
-  color: #888;
-  line-height: 1.8;
-}
-
-.compare-table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 550px;
-}
-
-th, td {
-  text-align: left;
-  padding: 15px;
-  border-bottom: 1px solid #333;
-  font-size: 14px;
-}
-
-th {
-  color: #ff454d;
-  background: #1d1011;
-}
-
-td:first-child {
-  color: #aaa;
-  font-weight: bold;
-}
-
-.difference {
-  margin-top: 24px;
-  background: #1c1011;
-  border-left: 3px solid #ed1724;
-  padding: 17px;
-  border-radius: 5px;
-}
-
-.difference h3 {
-  margin-bottom: 12px;
-  color: #ff424a;
-}
-
-.difference p {
-  color: #ccc;
-  line-height: 1.7;
-  font-size: 14px;
-  margin: 7px 0;
-}
-
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid #292929;
-  color: #777;
-  font-size: 12px;
-  margin-top: 50px;
-}
-
-footer span {
-  color: #ed1724;
-  font-weight: bold;
-}
-
-@media (max-width: 650px) {
-  header {
-    padding: 18px 5%;
-  }
-
-  nav a {
-    margin-left: 0;
-    margin-right: 15px;
-  }
-
-  .filters {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 55px 6%;
-  }
-
-  .compare-section {
-    padding: 18px;
-  }
+.info-card h3{color:#ff515b;margin-bottom:10px}
+.info-card p{color:#bbb;font-size:14px;line-height:1.7}
+.info-card .big{font-size:25px;color:#fff;font-weight:bold;margin:8px 0}
+.score{font-size:25px;font-weight:bold;color:#ff454d;margin:8px 0}
+.pill{display:inline-block;background:#401015;color:#ff8990;padding:5px 9px;border-radius:20px;font-size:11px;margin-bottom:10px}
+.guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.guide-item{padding:18px;background:#170b0b;border:1px solid #512027;border-radius:8px}
+.guide-item h3{color:#ff5962;margin-bottom:8px;font-size:16px}
+.guide-item p{font-size:13px;color:#bbb;line-height:1.7}
+.award-icon{font-size:30px;margin-bottom:12px}
+.store-note{background:#211010;border:1px solid #6b252b;border-radius:8px;padding:17px;color:#bbb;line-height:1.7;font-size:13px;margin-top:20px}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #592126;color:#888;font-size:12px}
+footer span{color:#ff2634;font-weight:bold}
+@media(max-width:700px){
+ header{position:relative}
+ .filters{grid-template-columns:1fr}
+ .hero{padding:60px 6%}
+ .panel{padding:17px}
+ nav{gap:12px}
 }
 </style>
 </head>
@@ -401,16 +152,20 @@ footer span {
 <header>
   <div class="logo">FRAME<span>CHECK</span></div>
   <nav>
-    <a href="#pcs">Gaming PCs</a>
+    <a href="#pcs">PCs</a>
     <a href="#compare">Compare</a>
+    <a href="#awards">Awards</a>
+    <a href="#guide">Buying guide</a>
+    <a href="#favourites">Favourites</a>
   </nav>
 </header>
 
 <section class="hero">
-  <div class="hero-tag">THE GAMING PC FINDER</div>
-  <h1>FIND YOUR NEXT <span>GAMING PC.</span></h1>
-  <p>Compare gaming computers, check their specifications, and find the setup that gives you the performance you want.</p>
-  <a class="hero-button" href="#pcs">EXPLORE PCS</a>
+  <div class="tag">THE GAMING PC FINDER</div>
+  <h1>FIND YOUR NEXT <span class="red">GAMING PC.</span></h1>
+  <p>Compare gaming computers, explore performance estimates, and find the right PC for your gaming setup.</p>
+  <br>
+  <a class="button" href="#pcs">EXPLORE GAMING PCS</a>
 </section>
 
 <main>
@@ -419,19 +174,17 @@ footer span {
   <div class="section-heading">
     <small>EXPLORE THE LINEUP</small>
     <h2>Gaming PCs</h2>
-    <p>Search, filter, and select computers to compare.</p>
+    <p>Search, filter, save favourites, and compare computers.</p>
   </div>
 
   <div class="filters">
-    <input id="search" placeholder="Search gaming PCs..." oninput="renderPCs()">
-
+    <input id="search" placeholder="Search PCs..." oninput="renderPCs()">
     <select id="budget" onchange="renderPCs()">
       <option value="all">All prices</option>
       <option value="1500">Under $1,500</option>
       <option value="1800">Under $1,800</option>
       <option value="2000">Under $2,000</option>
     </select>
-
     <select id="gpuFilter" onchange="renderPCs()">
       <option value="all">All graphics cards</option>
       <option value="RTX 3050">RTX 3050</option>
@@ -441,77 +194,55 @@ footer span {
   </div>
 
   <div class="pc-grid" id="pcList"></div>
+  <div class="store-note">
+    <strong>Store information:</strong> These are starter PC entries, not verified live store listings. Store links and current availability still need to be checked before buying.
+  </div>
 </section>
 
-<section class="compare-section" id="compare">
+<section id="compare" class="panel">
   <div class="compare-top">
-    <div>
-      <div class="section-heading">
-        <small>MAKE YOUR DECISION</small>
-        <h2>PC Comparison</h2>
-        <p>Choose up to three PCs to see their differences.</p>
-      </div>
+    <div class="section-heading">
+      <small>MAKE YOUR DECISION</small>
+      <h2>PC Comparison</h2>
+      <p>Select up to three PCs to see their differences.</p>
     </div>
-    <button class="clear-button" onclick="clearCompare()">Clear comparison</button>
+    <button class="button secondary small" onclick="clearCompare()">Clear comparison</button>
   </div>
+  <div id="compareList" class="empty">No PCs selected yet. Select a PC above to start comparing.</div>
+</section>
 
-  <div id="compareList">
-    <div class="compare-empty">
-      <h3>No PCs selected yet</h3>
-      Select the compare boxes on the PC cards above.
-    </div>
+<section id="fps">
+  <div class="section-heading">
+    <small>GAMING PERFORMANCE</small>
+    <h2>Fortnite FPS estimates</h2>
+    <p>Illustrative 1080p estimates. Actual FPS depends on the full PC, game updates, settings, and testing conditions.</p>
+  </div>
+  <div class="panel">
+    <div class="table-wrap" id="fpsTable"></div>
+    <p class="muted" style="margin-top:15px">These are rough estimates, not measured benchmarks or guaranteed performance. We should replace them with verified tests for each exact PC model.</p>
   </div>
 </section>
 
-</main>
+<section id="ratings">
+  <div class="section-heading">
+    <small>QUICK OVERVIEW</small>
+    <h2>Performance ratings</h2>
+    <p>Simple graphics-card-based starter ratings, not independent benchmark scores.</p>
+  </div>
+  <div class="grid-three" id="ratingList"></div>
+</section>
 
-<footer>
-  <span>FRAMECHECK</span> | Gaming PC Comparison
-</footer>
+<section id="awards">
+  <div class="section-heading">
+    <small>FRAMECHECK PICKS</small>
+    <h2>Best PC awards</h2>
+    <p>Starter picks based on the current PC entries and their listed specifications.</p>
+  </div>
+  <div class="grid-three" id="awardList"></div>
+</section>
 
-<script>
-const pcs = [
- {name:"ASUS TUF TM500MHC",price:1349.99,gpu:"RTX 3050",cpu:"AMD Ryzen 5 220",ram:"16GB",storage:"512GB SSD",colour:"black"},
- {name:"iBUYPOWER Element Pulse X",price:1699.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8700F",ram:"16GB",storage:"1TB SSD",colour:"white"},
- {name:"MSI Codex R2 AI",price:1799.99,gpu:"RTX 5060",cpu:"Intel Core Ultra 7 265F",ram:"16GB",storage:"1TB SSD",colour:"black"},
- {name:"ASUS TUF TM700",price:1899.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8700F",ram:"16GB",storage:"1TB SSD",colour:"red"},
- {name:"Lenovo LOQ Tower",price:1999.99,gpu:"RTX 5060",cpu:"AMD Ryzen 7 8745HX",ram:"32GB",storage:"1TB SSD",colour:"green"},
- {name:"Lenovo Legion Tower 5i",price:2299.99,gpu:"RTX 5060 Ti",cpu:"Intel Core Ultra 7 265F",ram:"32GB",storage:"1TB SSD",colour:"purple"}
-];
-
-let selected = [];
-
-function renderPCs() {
-  const box = document.getElementById("pcList");
-  const search = document.getElementById("search").value.toLowerCase();
-  const budget = document.getElementById("budget").value;
-  const gpu = document.getElementById("gpuFilter").value;
-
-  const filtered = pcs.map((pc,index) => ({...pc,index})).filter(pc => {
-    return pc.name.toLowerCase().includes(search) &&
-      (budget === "all" || pc.price < Number(budget)) &&
-      (gpu === "all" || pc.gpu === gpu);
-  });
-
-  if (!filtered.length) {
-    box.innerHTML = '<div class="compare-empty">No PCs found. Try changing your filters.</div>';
-    return;
-  }
-
-  box.innerHTML = filtered.map(pc => `
-    <article class="pc-card">
-      <div class="pc-art">
-        <div class="tower"></div>
-      </div>
-      <div class="pc-info">
-        <h3>${pc.name}</h3>
-        <div class="price">$${pc.price.toLocaleString("en-CA",{minimumFractionDigits:2})}</div>
-        <div class="specs">
-          <p>Graphics: <strong>${pc.gpu}</strong></p>
-          <p>Processor: <strong>${pc.cpu}</strong></p>
-          <p>Memory: <strong>${pc.ram}</strong></p>
-          <p>Storage: <strong>${pc.storage}</strong></p>
-          <p>Colour: <strong>${pc.colour}</strong></p>
-        </div>
-        <label class="compare-check">
-          <input type="ch
+<section id="favourites">
+  <div class="section-heading">
+    <small>YOUR SAVED COMPUTERS</small>
+    <h2>Favourite PCs</h2>
+    <p>Your favouri
