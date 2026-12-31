@@ -1,51 +1,51 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>FRAMECHECK - Gaming PC Comparisons</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAMECHECK - Gaming PC Finder</title>
 <style>
-
-*{box-sizing:border-box}
-
-body{margin:0;background:#0b0e14;color:white;font-family:Arial,sans-serif}
-
-header{background:#151e2b;padding:25px 8%;border-bottom:2px solid #65e6a5}
-
-.logo{font-size:30px;font-weight:bold}
-
-.logo span{color:#65e6a5}
-
-main{max-width:1100px;margin:auto;padding:30px 20px}
-
-p{color:#aab5c7}
-
-.controls{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap}
-
-input,select{padding:13px;background:#151e2b;color:white;border:1px solid #344158;border-radius:8px}
-
-input{flex:1;min-width:180px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-
-.card{background:#151e2b;border:1px solid #344158;border-radius:12px;padding:20px}
-
-.price{font-size:27px;color:#65e6a5;font-weight:bold}
-
-.spec{line-height:2;color:#c0cad9}
-
-button{background:#65e6a5;color:#07120d;padding:12px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-
-.compare{margin-top:30px;background:#151e2b;padding:20px;border-radius:12px}
-
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
+header{padding:25px;text-align:center;background:#191e2b}
+h1{color:#42a5ff;font-size:36px}
+main{max-width:1000px;margin:auto;padding:20px}
+input,select{padding:12px;margin:6px;border-radius:8px;border:0}
+button{padding:12px 18px;background:#1685ed;color:white;border:0;border-radius:8px;cursor:pointer}
+.card{background:#1d2638;padding:18px;border-radius:12px;margin:15px 0}
+.price{color:#55d995;font-weight:bold}
 </style>
-
 </head>
+<body>
+<header>
+<h1>FRAMECHECK</h1>
+<p>Find your perfect gaming PC.</p>
+</header>
+<main>
+<h2>Compare Gaming PCs</h2>
+<input id="search" placeholder="Search gaming PCs..." oninput="showPCs()">
+<select id="budget" onchange="showPCs()">
+<option value="99999">All budgets</option>
+<option value="500">Under $500</option>
+<option value="800">Under $800</option>
+<option value="1000">Under $1000</option>
+</select>
+<div id="results"></div>
+</main>
+<script>
+const pcs=[
+{name:"Budget Gaming PC",price:500,gpu:"RX 6600",ram:"16GB"},
+{name:"Mid-Range Gaming PC",price:800,gpu:"RTX 3060",ram:"16GB"},
+{name:"High Performance Gaming PC",price:1000,gpu:"RTX 4060",ram:"32GB"}
+];
+function showPCs(){
+let search=document.getElementById("search").value.toLowerCase();
+let budget=Number(document.getElementById("budget").value);
+document.getElementById("results").innerHTML=pcs.filter(pc=>
+pc.name.toLowerCase().includes(search)&&pc.price<=budget
+).map(pc=>`<div class="card"><h2>${pc.name}</h2><p>Graphics: ${pc.gpu}</p><p>Memory: ${pc.ram}</p><p class="price">$${pc.price} CAD</p></div>`).join("");
+}
+showPCs();
+</script>
+</body>
+</html>
